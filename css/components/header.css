@@ -1071,3 +1071,17 @@ body.menu-open { overflow: hidden; }
 @media (min-width:1100px) {
     .nav__link { border-radius: 6px; }
 }
+
+/* UTU · Menú móvil: áreas seguras y navegación táctil */
+.mobile-menu { overscroll-behavior:contain; }
+.mobile-menu__panel {
+ height:100vh; height:100svh; height:100dvh;
+ padding-top:max(1.125rem,env(safe-area-inset-top));
+ padding-bottom:max(1.25rem,env(safe-area-inset-bottom));
+ overflow-y:auto; overscroll-behavior-y:contain; -webkit-overflow-scrolling:touch;
+}
+.mobile-menu__link,.mobile-menu__trigger { min-height:56px; }
+.mobile-menu__sub-link { min-height:44px; line-height:1.4; }
+.mobile-menu__close,.site-header__toggle { min-width:44px; min-height:44px; }
+.nav__panel { border-radius:8px; }
+@media(prefers-reduced-motion:reduce){.mobile-menu__panel,.nav__panel,.site-header{transition:none!important;}}
