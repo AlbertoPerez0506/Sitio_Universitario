@@ -212,10 +212,15 @@ function buildProgramCard(c, index) {
     }).join('');
 
     const delay = index * 80;
+    const areaClass = escapeHTML(c.areaClass || 'general');
+    const ariaLabel = `Conoce ${c.nombre}, programa de ${c.nivel} en la UTU`;
 
     return `
-        <article class="program-card${isFeatured ? ' program-card--featured' : ''} reveal"
-                 ${delay ? `data-reveal-delay="${delay}"` : ''}>
+        <a class="program-card program-card--${areaClass}${isFeatured ? ' program-card--featured' : ''} reveal"
+           href="${escapeHTML(c.enlace)}"
+           aria-label="${escapeHTML(ariaLabel)}"
+           data-tilt-card
+           ${delay ? `data-reveal-delay="${delay}"` : ''}>
             <figure class="program-card__media">
                 <img src="${escapeHTML(c.imagen)}" alt="${escapeHTML(c.alt)}"
                      width="900" height="600" loading="lazy" decoding="async">
@@ -229,25 +234,68 @@ function buildProgramCard(c, index) {
             <div class="program-card__body">
                 <p class="program-card__eyebrow">
                     <span class="program-card__eyebrow-dot" aria-hidden="true"></span>
-                    ${escapeHTML(c.eyebrow)}
+                    ${escapeHTML(c.eyebrow || c.area)}
                 </p>
                 <h3 class="program-card__title">${escapeHTML(c.nombre)}</h3>
                 <p class="program-card__tagline">${escapeHTML(c.tagline)}</p>
                 <ul class="program-card__facts" aria-label="Datos del programa">${factsHTML}</ul>
-                <a class="program-card__cta" href="${escapeHTML(c.enlace)}">
+                <span class="program-card__cta">
                     <span class="program-card__cta-text">${escapeHTML(c.ctaLabel || 'Ver programa')}</span>
                     <span class="program-card__cta-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
                     </span>
-                </a>
+                </span>
             </div>
-        </article>`;
+        </a>`;
+}
+
+function initProgramCardTilt(grid) {
+    if (!grid || prefersReducedMotion()) return;
+
+    const canHover = window.matchMedia?.('(hover: hover) and (pointer: fine)').matches;
+    if (!canHover) return;
+
+    grid.querySelectorAll('[data-tilt-card]').forEach(card => {
+        let frame = 0;
+
+        card.addEventListener('pointermove', event => {
+            if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+            if (frame) cancelAnimationFrame(frame);
+
+            frame = requestAnimationFrame(() => {
+                const rect = card.getBoundingClientRect();
+                const x = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+                const y = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
+                const rotateX = (0.5 - y) * 10;
+                const rotateY = (x - 0.5) * 10;
+
+                card.style.setProperty('--tilt-x', `${rotateX.toFixed(2)}deg`);
+                card.style.setProperty('--tilt-y', `${rotateY.toFixed(2)}deg`);
+                card.style.setProperty('--pointer-x', `${(x * 100).toFixed(1)}%`);
+                card.style.setProperty('--pointer-y', `${(y * 100).toFixed(1)}%`);
+                frame = 0;
+            });
+        });
+
+        const resetTilt = () => {
+            if (frame) cancelAnimationFrame(frame);
+            frame = 0;
+            card.style.setProperty('--tilt-x', '0deg');
+            card.style.setProperty('--tilt-y', '0deg');
+            card.style.setProperty('--pointer-x', '50%');
+            card.style.setProperty('--pointer-y', '50%');
+        };
+
+        card.addEventListener('pointerleave', resetTilt);
+        card.addEventListener('pointercancel', resetTilt);
+    });
 }
 
 function renderPrograms() {
     const grid = document.querySelector('[data-programs-grid]');
     if (!grid) return;
     grid.innerHTML = sortVisible(SITE_CONTENT.oferta?.carreras).map(buildProgramCard).join('');
+    initProgramCardTilt(grid);
 }
 
 /* ============================================================

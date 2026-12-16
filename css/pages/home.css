@@ -1910,3 +1910,343 @@ ul.life__stats {
         padding-left: 0.625rem;
     }
 }
+
+
+/* =========================================================
+   OFERTA EDUCATIVA · TARJETAS 3D INTERACTIVAS
+   ========================================================= */
+
+.program-card {
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    --pointer-x: 50%;
+    --pointer-y: 50%;
+    --program-accent: var(--color-primary);
+    --program-accent-soft: rgba(48, 52, 140, 0.12);
+
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+    overflow: visible;
+    color: inherit;
+    text-decoration: none;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 10px 28px rgba(15, 18, 38, 0.055);
+    transform: perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    transition:
+        transform 420ms var(--ease-out),
+        box-shadow 420ms var(--ease-out),
+        border-color 300ms ease;
+    will-change: transform;
+}
+
+.program-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+        360px circle at var(--pointer-x) var(--pointer-y),
+        var(--program-accent-soft),
+        transparent 72%
+    );
+    transition: opacity 260ms ease;
+}
+
+.program-card:hover {
+    z-index: 2;
+    border-color: color-mix(in srgb, var(--program-accent) 42%, white);
+    box-shadow:
+        0 24px 48px rgba(15, 18, 38, 0.12),
+        0 8px 22px var(--program-accent-soft);
+}
+
+.program-card:hover::before,
+.program-card:focus-visible::before {
+    opacity: 1;
+}
+
+.program-card:focus-visible {
+    outline: 3px solid var(--program-accent);
+    outline-offset: 4px;
+}
+
+.program-card--tech { --program-accent: #5556A8; --program-accent-soft: rgba(85, 86, 168, 0.16); }
+.program-card--bio { --program-accent: #25866C; --program-accent-soft: rgba(37, 134, 108, 0.16); }
+.program-card--biz { --program-accent: #B47732; --program-accent-soft: rgba(180, 119, 50, 0.16); }
+.program-card--gas { --program-accent: #C45D3B; --program-accent-soft: rgba(196, 93, 59, 0.16); }
+.program-card--tur { --program-accent: #328C9A; --program-accent-soft: rgba(50, 140, 154, 0.16); }
+.program-card--salud { --program-accent: #3D8D82; --program-accent-soft: rgba(61, 141, 130, 0.16); }
+.program-card--fin { --program-accent: #536A9C; --program-accent-soft: rgba(83, 106, 156, 0.16); }
+.program-card--mixta { --program-accent: #70758C; --program-accent-soft: rgba(112, 117, 140, 0.16); }
+
+.program-card__media {
+    position: relative;
+    isolation: isolate;
+    flex: none;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    margin: 0;
+    overflow: hidden;
+    border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
+    background: var(--color-surface-alt);
+    transform: translateZ(18px);
+    transform-style: preserve-3d;
+}
+
+.program-card__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.001);
+    transition: transform 700ms var(--ease-out), filter 500ms ease;
+}
+
+.program-card:hover .program-card__media img {
+    transform: scale(1.075);
+    filter: saturate(1.06);
+}
+
+.program-card__num,
+.program-card__level-badge,
+.program-card__area-badge {
+    position: absolute;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.program-card__num {
+    top: 1rem;
+    right: 1rem;
+    justify-content: center;
+    min-width: 2.4rem;
+    height: 2.4rem;
+    padding-inline: 0.55rem;
+    border: 1px solid rgba(255, 255, 255, 0.48);
+    border-radius: 50%;
+    color: #fff;
+    background: rgba(15, 18, 38, 0.42);
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.program-card__level-badge {
+    top: 1rem;
+    left: 1rem;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid rgba(255, 255, 255, 0.62);
+    border-radius: var(--radius-pill);
+    color: #20233B;
+    background: rgba(255, 255, 255, 0.88);
+    font-size: 0.6875rem;
+    font-weight: 750;
+    letter-spacing: 0.035em;
+}
+
+.program-card__level-badge--new {
+    color: #fff;
+    background: var(--color-primary);
+    border-color: transparent;
+}
+
+.program-card__area-badge {
+    bottom: 1rem;
+    left: 1rem;
+    max-width: calc(100% - 2rem);
+    padding: 0.45rem 0.7rem;
+    border: 1px solid rgba(255, 255, 255, 0.46);
+    border-radius: var(--radius-pill);
+    color: #fff;
+    background: rgba(15, 18, 38, 0.58);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.program-card__area-dot,
+.program-card__eyebrow-dot {
+    flex: none;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--program-accent);
+    box-shadow: 0 0 0 3px var(--program-accent-soft);
+}
+
+.program-card__body {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: clamp(1.1rem, 1rem + 0.5vw, 1.5rem);
+    border-radius: 0 0 calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px);
+    background: var(--color-surface);
+    transform: translateZ(26px);
+    transform-style: preserve-3d;
+}
+
+.program-card__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0;
+    color: var(--program-accent);
+    font-size: 0.6875rem;
+    font-weight: 800;
+    letter-spacing: 0.11em;
+    line-height: 1.3;
+    text-transform: uppercase;
+}
+
+.program-card__title {
+    margin: 0;
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.17;
+    text-wrap: balance;
+}
+
+.program-card__tagline {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    line-height: 1.55;
+}
+
+.program-card__facts {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0.85rem 0 0;
+    border-top: 1px solid var(--color-border);
+    list-style: none;
+}
+
+.program-card__facts li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    color: var(--color-muted);
+    font-size: 0.78rem;
+    line-height: 1.4;
+}
+
+.program-card__facts li svg {
+    flex: none;
+    width: 0.95rem;
+    height: 0.95rem;
+    color: var(--program-accent);
+}
+
+.program-card__cta {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 0.6rem;
+    margin-top: auto;
+    padding-top: 0.85rem;
+    color: var(--program-accent);
+    font-size: 0.875rem;
+    font-weight: 800;
+}
+
+.program-card__cta-icon {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border: 1px solid var(--program-accent-soft);
+    border-radius: 50%;
+    background: var(--program-accent-soft);
+    transition:
+        transform 300ms var(--ease-out),
+        background-color 300ms ease;
+}
+
+.program-card__cta-icon svg {
+    width: 1rem;
+    height: 1rem;
+    transition: transform 300ms var(--ease-out);
+}
+
+.program-card:hover .program-card__cta-icon,
+.program-card:focus-visible .program-card__cta-icon {
+    transform: translateX(4px);
+    background: var(--program-accent);
+}
+
+.program-card:hover .program-card__cta-icon svg,
+.program-card:focus-visible .program-card__cta-icon svg {
+    color: #fff;
+}
+
+@media (hover: none), (pointer: coarse) {
+    .program-card {
+        transform: perspective(1100px) rotateX(0) rotateY(0);
+        will-change: auto;
+    }
+
+    .program-card:active {
+        transform: scale(0.985);
+    }
+}
+
+@media (max-width: 640px) {
+    .program-card__body {
+        padding: 1.1rem;
+    }
+
+    .program-card__num {
+        top: 0.75rem;
+        right: 0.75rem;
+    }
+
+    .program-card__level-badge {
+        top: 0.75rem;
+        left: 0.75rem;
+    }
+
+    .program-card__area-badge {
+        bottom: 0.75rem;
+        left: 0.75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .program-card,
+    .program-card::before,
+    .program-card__media img,
+    .program-card__cta-icon,
+    .program-card__cta-icon svg {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .program-card {
+        transform: none !important;
+        will-change: auto;
+    }
+}
