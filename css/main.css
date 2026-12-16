@@ -320,3 +320,36 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
         margin-bottom: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
     }
 }
+
+/* UTU · Jerarquía global y ritmo */
+body { min-width:320px; line-height:1.65; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+main { min-width:0; }
+img,video,svg { max-width:100%; }
+p { text-wrap:pretty; }
+h1,h2,h3,h4,h5,h6 { text-wrap:balance; }
+.section { padding-block:var(--section-space); }
+.section--compact { padding-block:var(--section-space-compact); }
+.section__head { max-width:760px; margin-bottom:clamp(2.25rem,4vw,3.5rem); }
+.section__head--row { max-width:none; align-items:flex-end; }
+.section__title { max-width:19ch; font-size:clamp(2.25rem,1.55rem + 3.1vw,3.75rem); line-height:1.04; letter-spacing:-.045em; }
+.section__lead,.text-muted { max-width:var(--content-measure); line-height:1.7; }
+.section__lead { margin-top:1.15rem; }
+.container--narrow { max-width:860px; }
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible { outline:2px solid var(--color-focus-ring); outline-offset:3px; }
+.skip-link { border-radius:6px; }
+.cta { border-radius:12px; padding:clamp(2.25rem,5vw,4.5rem); }
+.cta__content { max-width:760px; }
+.cta__title { max-width:18ch; font-size:clamp(2rem,1.35rem + 2.7vw,3.15rem); line-height:1.08; text-wrap:balance; }
+.cta__text { max-width:58ch; line-height:1.7; }
+.reveal { transform:translateY(12px); transition-duration:.48s; will-change:auto; }
+@media(min-width:1024px){.section__head--row{gap:clamp(2rem,5vw,5rem);}}
+@media(max-width:767px){
+ .section{padding-block:clamp(3.5rem,11vw,4.5rem);}
+ .section__head{margin-bottom:2rem;}
+ .section__title{font-size:clamp(2rem,8vw,2.8rem);line-height:1.06;}
+ .section__lead{font-size:1rem;line-height:1.65;}
+ .cta{padding:2rem 1.35rem;border-radius:9px;}
+ .cta__actions{align-items:stretch;}
+ .cta__actions .btn{width:100%;justify-content:space-between;}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.reveal{transform:none;transition:none;}}
