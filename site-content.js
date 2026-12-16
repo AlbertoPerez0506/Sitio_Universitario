@@ -65,10 +65,10 @@ export const SITE_CONTENT = {
        2. HERO FACTS
        ============================================================ */
     heroFacts: [
-        { count: 60, suffix: '%', label: 'Práctica', orden: 1, visible: true },
-        { count: 40, suffix: '%', label: 'Teoría', orden: 2, visible: true },
-        { count: 2, suffix: '', label: 'Estadías profesionales', orden: 3, visible: true },
-        { count: null, display: '2 + 2', label: 'Títulos y cédulas', orden: 4, visible: true }
+        { count: 60, suffix: '%', label: 'Práctica', group: 'Modelo educativo', orden: 1, visible: true },
+        { count: 40, suffix: '%', label: 'Teoría', group: 'Modelo educativo', orden: 2, visible: true },
+        { count: 2, suffix: '', label: 'Estadías profesionales', group: 'Trayectoria profesional', orden: 3, visible: true },
+        { count: null, display: '2 + 2', label: 'Títulos y cédulas', group: 'Trayectoria profesional', orden: 4, visible: true }
     ],
 
     /* ============================================================
@@ -79,8 +79,8 @@ export const SITE_CONTENT = {
             eyebrow: 'La universidad',
             title: 'Una universidad donde el conocimiento',
             titleAccent: 'se convierte en experiencia',
-            lead: 'La Universidad Tecnológica del Usumacinta es una institución pública de educación superior ubicada en Emiliano Zapata, Tabasco. Su propuesta educativa se distingue por una formación orientada a la práctica profesional.',
-            texto: 'El modelo articula teoría y experiencia mediante prácticas, proyectos, laboratorios y dos estadías profesionales, complementados con la vida universitaria.',
+            lead: 'La UTU es una institución pública de educación superior en Emiliano Zapata, Tabasco, con formación orientada a la práctica profesional.',
+            texto: 'El aprendizaje combina clases, laboratorios, proyectos y dos estadías profesionales.',
             linkCta: { label: 'Conoce más sobre la UTU', href: '/pages/universidad/bienvenida.html' },
             imagen: {
                 src: '/assets/images/carreras/CONTADURIA/CONTA4.webp',
@@ -104,13 +104,13 @@ export const SITE_CONTENT = {
             titlePrefix: 'De',
             titleAccent: 'TSU',
             titleSuffix: 'a tu título profesional',
-            lead: 'El TSU y la Ingeniería o Licenciatura forman parte de una misma ruta de formación, con dos estadías profesionales y la posibilidad de obtener 2 títulos y 2 cédulas.',
+            lead: 'Inicia con un TSU y continúa hacia una Ingeniería o Licenciatura. La ruta integra dos estadías profesionales.',
             steps: [
-                { num: '01', meta: '2 años',                     title: 'Técnico Superior Universitario', text: 'Primera etapa de la ruta formativa universitaria.', orden: 1 },
-                { num: '02', meta: 'Último cuatrimestre TSU',    title: 'Primera estadía',                text: 'Aplicación de conocimientos en el sector productivo.', orden: 2 },
-                { num: '03', meta: '1 año 4 meses',              title: 'Ingeniería o Licenciatura',      text: 'Continuidad de estudios para completar la formación profesional.', orden: 3 },
-                { num: '04', meta: 'Último cuatrimestre Ing./Lic.', title: 'Segunda estadía',             text: 'Cierre de la formación profesional vinculado al sector.', orden: 4 },
-                { num: '05', meta: '2 títulos + 2 cédulas',      title: 'Egreso profesional',             text: 'Conclusión de la ruta completa con doble titulación.', orden: 5, final: true }
+                { num: '01', meta: '2 años',                     title: 'Técnico Superior Universitario', text: 'Tu primera etapa de formación profesional.', orden: 1 },
+                { num: '02', meta: 'Último cuatrimestre TSU',    title: 'Primera estadía',                text: 'Lleva lo aprendido al entorno profesional.', orden: 2 },
+                { num: '03', meta: '1 año 4 meses',              title: 'Ingeniería o Licenciatura',      text: 'Continúa tu formación en el área elegida.', orden: 3 },
+                { num: '04', meta: 'Último cuatrimestre Ing./Lic.', title: 'Segunda estadía',             text: 'Aplica tus conocimientos en una segunda estadía.', orden: 4 },
+                { num: '05', meta: '2 títulos + 2 cédulas',      title: 'Egreso profesional',             text: 'Completa la ruta con dos títulos y dos cédulas.', orden: 5, final: true }
             ]
         }
     },
@@ -123,7 +123,7 @@ export const SITE_CONTENT = {
             eyebrow: 'Oferta educativa',
             title: 'Programas con',
             titleAccent: 'continuidad',
-            lead: 'TSU con continuidad a Ingeniería o Licenciatura. Dos estadías profesionales, 2 títulos y 2 cédulas profesionales.'
+            lead: 'Elige un programa TSU y conoce la Ingeniería o Licenciatura a la que puedes dar continuidad.'
         },
         nota: 'La apertura de grupos está sujeta al cupo mínimo por cuatrimestre y a la disponibilidad docente. Consulta con Control Escolar antes de inscribirte.',
 
@@ -316,10 +316,10 @@ export const SITE_CONTENT = {
        ============================================================ */
     vidaUniversitaria: {
         eyebrow: 'Vida universitaria',
-        title: 'Paraescolares: la experiencia',
-        titleAccent: 'también se vive fuera del aula',
-        lead: 'La experiencia universitaria va más allá de las clases. Los paraescolares de la UTU son espacios para desarrollar disciplina, creatividad, trabajo en equipo y convivencia.',
-        texto: 'Deporte, cultura y arte se reúnen en los talleres que forman parte de la vida universitaria. Al cierre de cada periodo se realizan demostraciones abiertas a toda la comunidad.',
+        title: 'Desarrolla tus talentos',
+        titleAccent: 'dentro y fuera del aula',
+        lead: 'Deporte, cultura y arte complementan tu formación y te conectan con la comunidad universitaria.',
+        texto: 'Explora los talleres y actividades para encontrar espacios que coincidan con tus intereses.',
         linkCta: { label: 'Conoce los paraescolares', href: '/pages/comunidad/paraescolares.html' },
         stats: [
             { count: 9,  label: 'Paraescolares',  orden: 1 },

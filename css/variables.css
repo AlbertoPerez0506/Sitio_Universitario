@@ -95,15 +95,25 @@
     /* ---------- Alturas útiles ---------- */
     --header-h: 68px;
 
-    --hero-h: calc(100vh  - var(--header-h));
-    --hero-h: calc(100svh - var(--header-h));
+    --hero-h: calc(100vh - var(--header-h));
+}
+
+@supports (height: 100svh) {
+    :root {
+        --hero-h: calc(100svh - var(--header-h));
+    }
+}
+
+/* dvh adapta el hero cuando las barras del navegador móvil aparecen o se ocultan. */
+@supports (height: 100dvh) {
+    :root {
+        --hero-h: calc(100dvh - var(--header-h));
+    }
 }
 
 @media (min-width: 1024px) {
     :root {
         --header-h: 84px;
-        --hero-h: calc(100vh  - var(--header-h));
-        --hero-h: calc(100svh - var(--header-h));
     }
 }
 

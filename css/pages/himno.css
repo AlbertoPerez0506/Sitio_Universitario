@@ -880,3 +880,10 @@
     }
     .himno-karaoke { scroll-behavior: auto; }
 }
+
+/* El encabezado de la letra conserva una jerarquía clara respecto al hero. */
+.himno-lyrics__title {
+    font-size: clamp(2rem, 1.5rem + 2.4vw, 3.25rem);
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+}

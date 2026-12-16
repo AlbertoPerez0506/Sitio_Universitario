@@ -43,14 +43,14 @@ const NAV = [
         mega: true,
         groups: [
             {
-                title: 'Ingenierías', badge: 'Ing', variant: 'ing',
+                title: 'Continuidad a Ingeniería', badge: 'Ing', variant: 'ing',
                 items: [
                     { title: 'TSU en Entornos Virtuales y Negocios Digitales', sub: 'Continuidad: Ing. en Tecnologías de la Información e Innovación Digital', href: '/pages/oferta-educativa/carrera-01.html' },
                     { title: 'TSU en Biotecnología', sub: 'Continuidad: Ing. en Biotecnología', href: '/pages/oferta-educativa/carrera-02.html' }
                 ]
             },
             {
-                title: 'Licenciaturas', badge: 'Lic', variant: 'lic',
+                title: 'Continuidad a Licenciatura', badge: 'Lic', variant: 'lic',
                 items: [
                     { title: 'TSU en Mercadotecnia', sub: 'Continuidad: Lic. en Negocios y Mercadotecnia', href: '/pages/oferta-educativa/carrera-03.html' },
                     { title: 'TSU en Gastronomía',    sub: 'Continuidad: Lic. en Gastronomía',              href: '/pages/oferta-educativa/carrera-04.html' },

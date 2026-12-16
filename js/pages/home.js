@@ -108,19 +108,37 @@ function renderHero() {
 function renderHeroFacts() {
     const wrap = document.querySelector('[data-hero-facts]');
     if (!wrap) return;
-    wrap.innerHTML = sortVisible(SITE_CONTENT.heroFacts).map(f => {
-        if (f.count != null) {
-            const suffix = f.suffix || '';
-            return `<li class="hero__fact">
-                <strong data-count="${f.count}" data-count-suffix="${escapeHTML(suffix)}">${f.count}${suffix}</strong>
-                <span>${escapeHTML(f.label)}</span>
-            </li>`;
+
+    const facts = sortVisible(SITE_CONTENT.heroFacts);
+    const groups = [];
+
+    facts.forEach(fact => {
+        const label = fact.group || 'Datos destacados';
+        let group = groups.find(item => item.label === label);
+        if (!group) {
+            group = { label, items: [] };
+            groups.push(group);
         }
-        return `<li class="hero__fact">
-            <strong>${escapeHTML(f.display || '')}</strong>
-            <span>${escapeHTML(f.label)}</span>
-        </li>`;
-    }).join('');
+        group.items.push(fact);
+    });
+
+    wrap.innerHTML = groups.map(group => `
+        <li class="hero__facts-group">
+            <p class="hero__facts-group-title">${escapeHTML(group.label)}</p>
+            <ul class="hero__facts-items">
+                ${group.items.map(f => {
+                    const suffix = f.suffix || '';
+                    const value = f.count != null
+                        ? `<strong data-count="${f.count}" data-count-suffix="${escapeHTML(suffix)}">${f.count}${suffix}</strong>`
+                        : `<strong>${escapeHTML(f.display || '')}</strong>`;
+                    return `<li class="hero__fact">
+                        ${value}
+                        <span>${escapeHTML(f.label)}</span>
+                    </li>`;
+                }).join('')}
+            </ul>
+        </li>
+    `).join('');
 }
 
 /* ============================================================

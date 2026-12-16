@@ -826,3 +826,22 @@
         transition: none;
     }
 }
+
+/* Jerarquía reforzada para los encabezados de la página institucional. */
+.welcome-identity__title {
+    font-size: clamp(2rem, 1.55rem + 2.8vw, 3.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+}
+
+.welcome-stats__title {
+    font-size: clamp(1.9rem, 1.45rem + 2.5vw, 3.25rem);
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+}
+
+.welcome-rector__title {
+    font-size: clamp(1.8rem, 1.35rem + 2.1vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+}
