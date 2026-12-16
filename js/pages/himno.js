@@ -94,239 +94,15 @@ const STANZAS = [
 //  IMPLEMENTACIÓN
 // ═══════════════════════════════════════════════════════════
 
-const SVG_NS = 'http://www.w3.org/2000/svg';
-
 export function init() {
     const root = document.querySelector('[data-himno]');
     if (!root) return;
 
-    initBadge(root);
     initCassette(root);
     renderStaticLyrics(root);
     renderKaraokeLyrics(root);
     initPlayer(root);
     initTabs(root);
-}
-
-/* ------------------------------------------------------------
-   1. BADGE CIRCULAR (portada tipo vinilo)
-   ------------------------------------------------------------ */
-function initBadge(root) {
-    const wrap = root.querySelector('[data-himno-badge]');
-    if (!wrap) return;
-
-    wrap.appendChild(buildBadgeSVG());
-
-    if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
-        wrap.classList.add('is-visible');
-        return;
-    }
-    const obs = new IntersectionObserver((entries, o) => {
-        entries.forEach(e => {
-            if (e.isIntersecting) {
-                e.target.classList.add('is-visible');
-                o.unobserve(e.target);
-            }
-        });
-    }, { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
-    obs.observe(wrap);
-}
-
-function buildBadgeSVG() {
-    const svg = document.createElementNS(SVG_NS, 'svg');
-    svg.setAttribute('viewBox', '0 0 500 500');
-    svg.setAttribute('xmlns', SVG_NS);
-    svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('focusable', 'false');
-    svg.classList.add('himno-badge-svg');
-
-    /* ---------- Defs ---------- */
-    const defs = document.createElementNS(SVG_NS, 'defs');
-
-    const discGrad = document.createElementNS(SVG_NS, 'radialGradient');
-    discGrad.setAttribute('id', 'hb-disc');
-    discGrad.setAttribute('cx', '50%');
-    discGrad.setAttribute('cy', '50%');
-    discGrad.innerHTML = `
-        <stop offset="0%"   stop-color="#232766"/>
-        <stop offset="70%"  stop-color="#1a1d3d"/>
-        <stop offset="100%" stop-color="#0f1226"/>
-    `;
-    defs.appendChild(discGrad);
-
-    const centerGrad = document.createElementNS(SVG_NS, 'radialGradient');
-    centerGrad.setAttribute('id', 'hb-center');
-    centerGrad.setAttribute('cx', '38%');
-    centerGrad.setAttribute('cy', '32%');
-    centerGrad.innerHTML = `
-        <stop offset="0%"   stop-color="#7EE0C2"/>
-        <stop offset="55%"  stop-color="#30BF97"/>
-        <stop offset="100%" stop-color="#30348C"/>
-    `;
-    defs.appendChild(centerGrad);
-
-    const barGrad = document.createElementNS(SVG_NS, 'linearGradient');
-    barGrad.setAttribute('id', 'hb-bar');
-    barGrad.setAttribute('x1', '0%');
-    barGrad.setAttribute('y1', '0%');
-    barGrad.setAttribute('x2', '0%');
-    barGrad.setAttribute('y2', '100%');
-    barGrad.innerHTML = `
-        <stop offset="0%"   stop-color="#7EE0C2"/>
-        <stop offset="100%" stop-color="#30BF97" stop-opacity="0.4"/>
-    `;
-    defs.appendChild(barGrad);
-
-    const shineGrad = document.createElementNS(SVG_NS, 'linearGradient');
-    shineGrad.setAttribute('id', 'hb-shine');
-    shineGrad.setAttribute('x1', '0%');
-    shineGrad.setAttribute('y1', '0%');
-    shineGrad.setAttribute('x2', '100%');
-    shineGrad.setAttribute('y2', '100%');
-    shineGrad.innerHTML = `
-        <stop offset="0%"   stop-color="#FFFFFF" stop-opacity="0.14"/>
-        <stop offset="55%"  stop-color="#FFFFFF" stop-opacity="0.02"/>
-        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-    `;
-    defs.appendChild(shineGrad);
-
-    svg.appendChild(defs);
-
-    /* ---------- Disco base ---------- */
-    const disc = document.createElementNS(SVG_NS, 'circle');
-    disc.setAttribute('cx', '250');
-    disc.setAttribute('cy', '250');
-    disc.setAttribute('r', '230');
-    disc.setAttribute('fill', 'url(#hb-disc)');
-    svg.appendChild(disc);
-
-    /* ---------- Surcos estáticos ---------- */
-    [222, 205, 188, 170, 152].forEach(r => {
-        const g = document.createElementNS(SVG_NS, 'circle');
-        g.setAttribute('cx', '250');
-        g.setAttribute('cy', '250');
-        g.setAttribute('r', String(r));
-        g.setAttribute('fill', 'none');
-        g.setAttribute('stroke', 'rgba(255,255,255,0.05)');
-        g.setAttribute('stroke-width', '1');
-        svg.appendChild(g);
-    });
-
-    /* ---------- Grupo rotatorio: aro + ticks + barras ---------- */
-    const rotor = document.createElementNS(SVG_NS, 'g');
-    rotor.classList.add('himno-badge-rotor');
-
-    // Aro punteado exterior
-    const outerRing = document.createElementNS(SVG_NS, 'circle');
-    outerRing.setAttribute('cx', '250');
-    outerRing.setAttribute('cy', '250');
-    outerRing.setAttribute('r', '216');
-    outerRing.setAttribute('fill', 'none');
-    outerRing.setAttribute('stroke', 'rgba(126,224,194,0.18)');
-    outerRing.setAttribute('stroke-width', '1');
-    outerRing.setAttribute('stroke-dasharray', '2 8');
-    rotor.appendChild(outerRing);
-
-    // Barras radiales tipo ecualizador (72, patrón simétrico)
-    const BAR_COUNT      = 72;
-    const BAR_INNER_R    = 158;
-    const BAR_OUTER_R    = 208;
-
-    for (let i = 0; i < BAR_COUNT; i++) {
-        const angle = (i / BAR_COUNT) * Math.PI * 2;
-        const t = i / BAR_COUNT;
-
-        const wave1 = Math.sin(t * Math.PI * 6);
-        const wave2 = Math.sin(t * Math.PI * 18) * 0.5;
-        const wave3 = Math.sin(t * Math.PI * 36) * 0.25;
-        const combined = (wave1 + wave2 + wave3) / 1.75;
-        const hNorm = 0.25 + 0.75 * Math.abs(combined);
-
-        const endR = BAR_INNER_R + (BAR_OUTER_R - BAR_INNER_R) * hNorm;
-        const x1 = 250 + BAR_INNER_R * Math.cos(angle);
-        const y1 = 250 + BAR_INNER_R * Math.sin(angle);
-        const x2 = 250 + endR * Math.cos(angle);
-        const y2 = 250 + endR * Math.sin(angle);
-
-        const line = document.createElementNS(SVG_NS, 'line');
-        line.setAttribute('x1', x1.toFixed(2));
-        line.setAttribute('y1', y1.toFixed(2));
-        line.setAttribute('x2', x2.toFixed(2));
-        line.setAttribute('y2', y2.toFixed(2));
-        line.setAttribute('stroke', 'url(#hb-bar)');
-        line.setAttribute('stroke-width', '2');
-        line.setAttribute('stroke-linecap', 'round');
-        line.setAttribute('opacity', String(0.35 + 0.65 * hNorm));
-        rotor.appendChild(line);
-    }
-
-    // Aro interior decorativo
-    const innerRing = document.createElementNS(SVG_NS, 'circle');
-    innerRing.setAttribute('cx', '250');
-    innerRing.setAttribute('cy', '250');
-    innerRing.setAttribute('r', String(BAR_INNER_R - 6));
-    innerRing.setAttribute('fill', 'none');
-    innerRing.setAttribute('stroke', 'rgba(126,224,194,0.22)');
-    innerRing.setAttribute('stroke-width', '1');
-    rotor.appendChild(innerRing);
-
-    svg.appendChild(rotor);
-
-    /* ---------- Centro estático ---------- */
-    const center = document.createElementNS(SVG_NS, 'g');
-    center.classList.add('himno-badge-center');
-
-    const centerCircle = document.createElementNS(SVG_NS, 'circle');
-    centerCircle.setAttribute('cx', '250');
-    centerCircle.setAttribute('cy', '250');
-    centerCircle.setAttribute('r', '95');
-    centerCircle.setAttribute('fill', 'url(#hb-center)');
-    center.appendChild(centerCircle);
-
-    const centerRing = document.createElementNS(SVG_NS, 'circle');
-    centerRing.setAttribute('cx', '250');
-    centerRing.setAttribute('cy', '250');
-    centerRing.setAttribute('r', '82');
-    centerRing.setAttribute('fill', 'none');
-    centerRing.setAttribute('stroke', 'rgba(255,255,255,0.3)');
-    centerRing.setAttribute('stroke-width', '1');
-    center.appendChild(centerRing);
-
-    const utuText = document.createElementNS(SVG_NS, 'text');
-    utuText.setAttribute('x', '250');
-    utuText.setAttribute('y', '247');
-    utuText.setAttribute('text-anchor', 'middle');
-    utuText.setAttribute('font-size', '44');
-    utuText.setAttribute('font-weight', '800');
-    utuText.setAttribute('letter-spacing', '4');
-    utuText.setAttribute('fill', '#FFFFFF');
-    utuText.textContent = 'UTU';
-    center.appendChild(utuText);
-
-    const subText = document.createElementNS(SVG_NS, 'text');
-    subText.setAttribute('x', '250');
-    subText.setAttribute('y', '280');
-    subText.setAttribute('text-anchor', 'middle');
-    subText.setAttribute('font-family', 'Inter, sans-serif');
-    subText.setAttribute('font-size', '13');
-    subText.setAttribute('font-weight', '700');
-    subText.setAttribute('letter-spacing', '6');
-    subText.setAttribute('fill', 'rgba(255,255,255,0.9)');
-    subText.textContent = 'HIMNO';
-    center.appendChild(subText);
-
-    svg.appendChild(center);
-
-    /* ---------- Brillo estático ---------- */
-    const shine = document.createElementNS(SVG_NS, 'circle');
-    shine.setAttribute('cx', '250');
-    shine.setAttribute('cy', '250');
-    shine.setAttribute('r', '230');
-    shine.setAttribute('fill', 'url(#hb-shine)');
-    shine.setAttribute('pointer-events', 'none');
-    svg.appendChild(shine);
-
-    return svg;
 }
 
 /* ------------------------------------------------------------
@@ -843,12 +619,19 @@ function initTabs(root) {
         // Al abrir Karaoke, centra la línea activa después de mostrar el panel.
         if (target === 'karaoke') {
             requestAnimationFrame(() => {
-                const activeLine = root.querySelector('[data-himno-lyrics="karaoke"] .himno-karaoke__line.is-active')
-                    || root.querySelector('[data-himno-lyrics="karaoke"] .himno-karaoke__line');
-                activeLine?.scrollIntoView({
-                    block: 'center',
-                    behavior: prefersReducedMotion() ? 'auto' : 'smooth'
-                });
+                const container = root.querySelector('[data-himno-lyrics="karaoke"]');
+                const activeLine = container?.querySelector('.himno-karaoke__line.is-active')
+                    || container?.querySelector('.himno-karaoke__line');
+                if (container && activeLine) {
+                    const containerRect = container.getBoundingClientRect();
+                    const lineRect = activeLine.getBoundingClientRect();
+                    const top = container.scrollTop + lineRect.top - containerRect.top
+                        - container.clientHeight / 2 + lineRect.height / 2;
+                    container.scrollTo({
+                        top,
+                        behavior: prefersReducedMotion() ? 'auto' : 'smooth'
+                    });
+                }
             });
         }
     };
