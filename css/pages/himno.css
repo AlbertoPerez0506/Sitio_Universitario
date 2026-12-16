@@ -899,3 +899,137 @@
  .himno-player { margin-block:2rem; }
  .himno-lyrics { padding-block:3.75rem; }
 }
+
+
+/* ============================================================
+   UTU · CASSETTE WALKMAN — actualización visual
+   Conserva los selectores y la lógica del reproductor y karaoke.
+   ============================================================ */
+.himno-player__card {
+    grid-template-columns: minmax(250px, .82fr) minmax(0, 1.18fr);
+    align-items: center;
+    gap: clamp(1.75rem, 4vw, 3.5rem);
+    padding: clamp(1.25rem, 3vw, 2.75rem);
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 18px;
+    background:
+        radial-gradient(ellipse at 12% 12%, rgba(48,191,151,.17), transparent 42%),
+        radial-gradient(ellipse at 95% 100%, rgba(48,52,140,.38), transparent 48%),
+        linear-gradient(145deg,#171b38 0%,#101326 58%,#191d3b 100%);
+    box-shadow: 0 24px 70px rgba(15,18,38,.2), inset 0 1px rgba(255,255,255,.08);
+}
+.himno-player__art--cassette {
+    width: 100%;
+    max-width: 430px;
+    justify-self: center;
+    aspect-ratio: 1.12;
+    display: grid;
+    place-items: center;
+    padding: clamp(.25rem,1vw,.75rem);
+}
+.himno-player__art-glow {
+    background: radial-gradient(ellipse,rgba(48,191,151,.22),rgba(48,52,140,.08) 48%,transparent 72%);
+    filter: blur(12px);
+}
+.utu-cassette {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.48 / 1;
+    padding: 7.5% 8% 5%;
+    overflow: hidden;
+    border-radius: 13px 13px 19px 19px;
+    color: #20243d;
+    background: linear-gradient(145deg,#f4f2df 0%,#d6d9c7 48%,#eef0dc 100%);
+    box-shadow: inset 0 2px 5px rgba(255,255,255,.9), inset 0 -9px 17px rgba(35,39,60,.24), 0 22px 34px rgba(0,0,0,.34);
+    transform: rotate(-2deg);
+    transition: transform .45s cubic-bezier(.22,1,.36,1);
+}
+.utu-cassette::before {
+    content:"";position:absolute;inset:3% 3% 5%;border:1px solid rgba(35,39,60,.28);border-radius:9px;pointer-events:none;
+}
+.utu-cassette__screw {
+    position:absolute;z-index:3;width:3.2%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#7c8291,#24283e 68%);
+    box-shadow:inset 0 1px 2px #fff8;
+}
+.utu-cassette__screw--one{top:7%;left:5%}.utu-cassette__screw--two{top:7%;right:5%}
+.utu-cassette__screw--three{bottom:8%;left:5%}.utu-cassette__screw--four{bottom:8%;right:5%}
+.utu-cassette__label {
+    position:relative;height:77%;overflow:hidden;border-radius:5px;
+    background:linear-gradient(180deg,#fff 0 48%,#30348c 48% 100%);
+    box-shadow:0 3px 8px rgba(25,31,55,.24);
+}
+.utu-cassette__brand {
+    display:block;position:relative;z-index:1;padding-top:3%;text-align:center;
+    color:#30348c;font:700 clamp(6px,.78vw,9px)/1.4 var(--font-sans);letter-spacing:.12em;
+}
+.utu-cassette__label strong {
+    display:block;position:relative;z-index:1;text-align:center;color:#20243d;
+    font:800 clamp(22px,3.1vw,38px)/1.05 var(--font-display);letter-spacing:.04em;
+}
+.utu-cassette__label strong b{color:#30a982}
+.utu-cassette__window {
+    position:absolute;left:17%;right:17%;top:35%;height:42%;display:flex;align-items:center;justify-content:space-around;
+    border:5px solid #c8cbb9;background:linear-gradient(#171a2b,#41465a 48%,#171a2b);
+    box-shadow:inset 0 0 12px #000,0 2px 3px #fff8;
+}
+.utu-cassette__reel {
+    position:relative;width:27%;aspect-ratio:1;border-radius:50%;border:5px solid #c6cbb8;
+    background:repeating-conic-gradient(#30348c 0 10deg,#d7dbc9 11deg 16deg,#4c5270 17deg 30deg);
+    box-shadow:0 0 0 3px #252941,inset 0 0 0 5px #9ba28e;
+}
+.utu-cassette__reel::before{content:"";position:absolute;inset:26%;border-radius:50%;background:#e2e5d5;border:4px solid #30348c}
+.utu-cassette__reel i{position:absolute;z-index:2;width:12%;height:12%;left:44%;top:44%;border-radius:50%;background:#20243d}
+.utu-cassette__tape-gap{height:100%;width:22%;background:linear-gradient(90deg,#171a2b,#aab29d,#171a2b);opacity:.7}
+.utu-cassette__label-foot {
+    position:absolute;bottom:3%;left:4%;right:4%;display:flex;justify-content:space-between;
+    color:#fff;font:600 clamp(5px,.65vw,8px) var(--font-sans);letter-spacing:.1em;
+}
+.utu-cassette__lower {
+    height:15%;width:76%;margin:2.5% auto 0;display:flex;align-items:center;justify-content:space-between;
+    padding:0 3%;border:2px solid #858b7b;background:linear-gradient(180deg,#aeb49e,#e1e5d4 40%,#aab09a);
+    box-shadow:inset 0 2px 5px #fff8;
+}
+.utu-cassette__lower span{width:12%;aspect-ratio:1;border-radius:50%;border:3px solid #626a62;background:radial-gradient(circle,#252941 0 24%,#c4cbb4 27% 42%,#4d5660 45%)}
+.utu-cassette__lower i{width:48%;height:48%;border:2px solid #626a62;background:#41465a}
+.utu-cassette__signature {
+    position:absolute;bottom:1.2%;left:0;right:0;text-align:center;color:#303b67;
+    font:700 clamp(5px,.62vw,8px) var(--font-sans);letter-spacing:.14em;
+}
+.himno-player.is-playing .utu-cassette{transform:rotate(0) translateY(-3px)}
+.himno-player.is-playing .utu-cassette__reel{animation:utuReelSpin 2.4s linear infinite}
+.himno-player.is-playing .utu-cassette__reel--right{animation-duration:2.1s}
+@keyframes utuReelSpin{to{transform:rotate(360deg)}}
+.himno-player__volume {
+    display:flex;align-items:center;gap:.75rem;margin-top:.15rem;padding:.75rem .9rem;
+    border:1px solid rgba(255,255,255,.1);border-radius:9px;background:rgba(255,255,255,.045);
+    color:rgba(255,255,255,.7);font-size:.75rem;
+}
+.himno-player__volume label{white-space:nowrap;font-weight:600}
+.himno-player__volume input {
+    flex:1;min-width:70px;accent-color:#30BF97;cursor:pointer;
+}
+.himno-player__volume output{min-width:3ch;text-align:right;font-variant-numeric:tabular-nums;color:#fff}
+.himno-hero__credit {
+    gap:.5rem 1rem;padding:.9rem 1.1rem;border-left:4px solid var(--color-secondary);
+    border-radius:0 10px 10px 0;background:linear-gradient(90deg,rgba(48,191,151,.1),rgba(48,52,140,.035));
+    box-shadow:0 5px 18px rgba(15,18,38,.045);
+}
+.himno-hero__credit span{font-size:.82rem;letter-spacing:.025em}
+.himno-hero__credit strong{color:var(--color-primary);font-weight:800}
+.himno-lyrics__head{max-width:42rem;margin-inline:auto}
+.himno-karaoke__line{scroll-margin-block:42vh}
+@media(max-width:899px){
+    .himno-player__card{grid-template-columns:minmax(0,1fr);gap:1.25rem}
+    .himno-player__art--cassette{max-width:min(100%,390px);aspect-ratio:1.45}
+}
+@media(max-width:560px){
+    .himno-player__card{padding:1rem;border-radius:14px}
+    .himno-player__art--cassette{max-width:100%;padding:.25rem}
+    .utu-cassette{border-radius:9px 9px 13px 13px}
+    .himno-player__volume{gap:.55rem;padding:.7rem}
+    .himno-player__volume label{font-size:.7rem}
+}
+@media(prefers-reduced-motion:reduce){
+    .utu-cassette,.utu-cassette__reel{animation:none!important;transition:none!important}
+}
