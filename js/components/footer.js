@@ -96,13 +96,13 @@ export function html() {
     <div class="site-footer__cta">
         <div class="container site-footer__cta-inner">
             <div class="site-footer__cta-text">
-                <p class="site-footer__cta-eyebrow">#OrgullosamenteUTU · #ÚneteYa</p>
-                <h2 class="site-footer__cta-title">Formación que se vive.<br><span>Conocimiento que se aplica.</span></h2>
-                <p class="site-footer__cta-sub">Conoce la oferta académica de la UTU y forma parte de una ruta de formación con experiencia profesional.</p>
+                
+                <h2 class="site-footer__cta-title">Da el siguiente paso en tu formación.</h2>
+                <p class="site-footer__cta-sub">Explora los programas académicos y encuentra la ruta profesional que quieres construir.</p>
             </div>
             <div class="site-footer__cta-actions">
                 <a class="footer-cta footer-cta--primary" href="/pages/oferta-educativa/index.html">
-                    <span>Explora la oferta</span><span class="footer-cta__icon">${ICONS.arrowR}</span>
+                    <span>Conoce la oferta educativa</span><span class="footer-cta__icon">${ICONS.arrowR}</span>
                 </a>
                 <a class="footer-cta footer-cta--ghost" href="/pages/comunidad/ubicacion.html"><span>Ubicación y contacto</span></a>
             </div>
@@ -128,20 +128,15 @@ export function html() {
                         </li>
                         <li class="site-footer__contact-item">
                             <span class="site-footer__contact-icon">${ICONS.phone}</span>
-                            <span>Teléfonos institucionales — <em>próximamente</em></span>
+                            <a href="tel:+529343435690">Teléfono: 934 343 5690</a>
                         </li>
                         <li class="site-footer__contact-item">
                             <span class="site-footer__contact-icon">${ICONS.mail}</span>
-                            <span>Correos oficiales — <em>próximamente</em></span>
+                            <a href="mailto:rectoria@utusumacinta.edu.mx">rectoria@utusumacinta.edu.mx</a>
                         </li>
                     </ul>
                     <div class="site-footer__social" aria-label="Redes sociales oficiales">${renderSocial()}</div>
-                    <div class="site-footer__radio">
-                        <span class="site-footer__radio-icon">${ICONS.radio}</span>
-                        <div>
-                            <p class="site-footer__radio-title">Radio Universitaria <span class="site-footer__radio-badge">Próximamente</span></p>
-                            <p class="site-footer__radio-sub">Cabina en proceso de acondicionamiento técnico.</p>
-                        </div>
+div>
                     </div>
                 </div>
                 ${renderGroups()}
