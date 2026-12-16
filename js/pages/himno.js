@@ -600,6 +600,17 @@ function initPlayer(root) {
         });
     }
 
+    /* ---------- Volumen ---------- */
+    const volumeInput = root.querySelector('[data-himno-volume]');
+    const volumeValue = root.querySelector('[data-himno-volume-value]');
+    if (volumeInput) {
+        audio.volume = Number(volumeInput.value);
+        volumeInput.addEventListener('input', () => {
+            audio.volume = Number(volumeInput.value);
+            if (volumeValue) volumeValue.textContent = `${Math.round(audio.volume * 100)}%`;
+        });
+    }
+
     /* ---------- Karaoke en vivo ---------- */
     function updateKaraokeLine(currentTime) {
         if (!nowLine) return;
