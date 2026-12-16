@@ -1033,3 +1033,423 @@
 @media(prefers-reduced-motion:reduce){
     .utu-cassette,.utu-cassette__reel{animation:none!important;transition:none!important}
 }
+
+
+/* ============================================================
+   HIMNO UTU · REDISEÑO EDITORIAL + CASSETTE WALKMAN
+   Sistema visual alineado con el inicio: Manrope, Inter,
+   azul institucional, verde UTU, superficies claras y ritmo editorial.
+   ============================================================ */
+
+/* Hero: portada editorial con una composición propia de identidad. */
+.himno-hero {
+    padding-bottom: clamp(3.5rem, 7vw, 6.5rem);
+    background:
+        radial-gradient(ellipse 42rem 28rem at 92% 8%, rgba(48,191,151,.12), transparent 68%),
+        radial-gradient(ellipse 34rem 26rem at 2% 100%, rgba(48,52,140,.055), transparent 72%),
+        linear-gradient(180deg,#fff 0%,#fbfcff 100%);
+}
+.himno-hero::after {
+    content:"";
+    position:absolute;
+    right:max(2rem,calc((100vw - var(--container-max))/2 + 2rem));
+    top:clamp(8rem,13vw,12rem);
+    width:clamp(9rem,18vw,17rem);
+    aspect-ratio:1;
+    border:1px solid rgba(48,52,140,.08);
+    border-radius:50%;
+    box-shadow:0 0 0 1.4rem rgba(48,52,140,.018),0 0 0 3rem rgba(48,191,151,.025);
+    pointer-events:none;
+}
+.himno-hero__inner { position:relative; z-index:1; }
+.himno-hero__content { max-width: min(100%, 850px); }
+.himno-hero__eyebrow { letter-spacing:.12em; color:var(--color-accent-text); }
+.himno-hero__eyebrow-mark {
+    display:inline-grid;place-items:center;width:2.15rem;height:2.15rem;
+    border-radius:7px;background:var(--color-primary);color:#fff;
+    font:800 .68rem var(--font-display);letter-spacing:.04em;
+    box-shadow:0 5px 12px rgba(48,52,140,.18);
+}
+.himno-hero__title {
+    max-width:13ch;
+    font-size:clamp(2.75rem,1.4rem + 5.2vw,5.25rem);
+    letter-spacing:-.065em;
+    line-height:.99;
+    margin-bottom:clamp(1.15rem,2.2vw,1.7rem);
+}
+.himno-hero__title-accent {
+    background:linear-gradient(105deg,#30348c 4%,#2d6c9c 54%,#239c7c 100%);
+}
+.himno-hero__lead { max-width:54ch;line-height:1.75;font-size:clamp(1.05rem,1rem + .45vw,1.2rem); }
+.himno-hero__credit {
+    position:relative;
+    align-items:center;
+    gap:.25rem .65rem;
+    padding:.95rem 1.15rem .95rem 1rem;
+    margin-top:.25rem;
+    background:#fff;
+    border:1px solid rgba(48,52,140,.11);
+    border-left:4px solid var(--color-secondary);
+    border-radius:0 10px 10px 0;
+    box-shadow:0 8px 24px rgba(15,18,38,.045);
+}
+.himno-hero__credit span {font-size:.83rem;color:var(--color-muted)}
+.himno-hero__credit strong {color:var(--color-primary);font-size:.98rem;font-weight:800}
+@media(min-width:900px){
+    .himno-hero__inner{padding-top:clamp(1.5rem,3vw,2.5rem)}
+    .himno-hero__content{padding-block:clamp(1.25rem,3vw,2.5rem)}
+}
+
+/* Player: apariencia de equipo de audio, no tarjeta genérica. */
+.himno-player {
+    padding-block:clamp(1.5rem,3vw,2.5rem) clamp(3.5rem,6vw,5.5rem);
+    margin:0;
+    background:linear-gradient(180deg,#fbfcff 0%,#f4f6fb 100%);
+}
+.himno-player > .container {max-width:1240px}
+.himno-player__card {
+    position:relative;
+    grid-template-columns:minmax(310px,.92fr) minmax(0,1.08fr);
+    gap:clamp(2rem,4.5vw,4.25rem);
+    padding:clamp(1.5rem,3.5vw,3.25rem);
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:18px;
+    background:
+        radial-gradient(ellipse 28rem 24rem at 12% 45%,rgba(48,191,151,.16),transparent 72%),
+        radial-gradient(ellipse 36rem 28rem at 100% 100%,rgba(48,52,140,.34),transparent 72%),
+        linear-gradient(145deg,#20264d 0%,#11152f 52%,#191d3c 100%);
+    box-shadow:0 28px 70px rgba(25,32,76,.2),0 4px 12px rgba(15,18,38,.08),inset 0 1px rgba(255,255,255,.12);
+}
+.himno-player__card::before {
+    opacity:.55;background-size:28px 28px;
+    mask-image:radial-gradient(ellipse at 35% 45%,#000 0%,transparent 72%);
+}
+.himno-player__card::after {
+    content:"UTU · AUDIO ARCHIVE";
+    position:absolute;right:clamp(1.25rem,3vw,2rem);top:1.15rem;
+    color:rgba(255,255,255,.28);font:600 .58rem var(--font-sans);
+    letter-spacing:.2em;pointer-events:none;
+}
+.himno-player__art--cassette {
+    position:relative;z-index:1;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    width:100%;max-width:490px;aspect-ratio:auto;
+    margin:0 auto;padding:clamp(.5rem,1.4vw,1.25rem);
+}
+.himno-player__art-glow {
+    inset:12% 3% 18%;border-radius:50%;
+    background:radial-gradient(ellipse,rgba(48,191,151,.28),rgba(48,52,140,.18) 48%,transparent 74%);
+    filter:blur(24px);opacity:.85;
+}
+.utu-cassette {
+    position:relative;z-index:1;
+    width:100%;aspect-ratio:1.48/1;
+    padding:7.2% 7.6% 5%;
+    overflow:hidden;border-radius:14px 14px 20px 20px;
+    color:#20243d;
+    background:
+        linear-gradient(135deg,rgba(255,255,255,.82),transparent 34%),
+        linear-gradient(145deg,#f7f7e9 0%,#d8ddce 46%,#c4cbbd 100%);
+    border:1px solid rgba(255,255,255,.8);
+    box-shadow:inset 0 2px 4px rgba(255,255,255,.95),inset 0 -10px 18px rgba(33,39,54,.22),0 26px 44px rgba(0,0,0,.38),0 5px 10px rgba(0,0,0,.18);
+    transform:perspective(900px) rotateY(-5deg) rotateZ(-2deg);
+    transition:transform .55s var(--ease-out),filter .4s;
+}
+.utu-cassette::before {
+    content:"";position:absolute;inset:2.5% 2.5% 4%;
+    border:1px solid rgba(41,47,62,.27);border-radius:9px;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.2);pointer-events:none;
+}
+.utu-cassette::after {
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(115deg,rgba(255,255,255,.24),transparent 30% 70%,rgba(35,42,58,.07));
+    pointer-events:none;
+}
+.utu-cassette__screw {
+    position:absolute;z-index:4;width:3.15%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 32% 28%,#92998d 0 10%,#454b4a 34%,#22283b 72%);
+    border:1px solid rgba(255,255,255,.45);
+    box-shadow:inset 0 1px 2px #fff8,0 1px 2px #3338;
+}
+.utu-cassette__screw::after {
+    content:"";position:absolute;left:22%;right:22%;top:48%;height:1px;
+    background:rgba(235,239,222,.7);transform:rotate(-35deg);
+}
+.utu-cassette__screw--one{top:6%;left:5%}
+.utu-cassette__screw--two{top:6%;right:5%}
+.utu-cassette__screw--three{bottom:7%;left:5%}
+.utu-cassette__screw--four{bottom:7%;right:5%}
+.utu-cassette__label {
+    position:relative;height:76%;overflow:hidden;border-radius:5px;
+    background:linear-gradient(180deg,#fff 0 52%,#30348c 52% 100%);
+    border:1px solid rgba(48,52,140,.25);
+    box-shadow:0 4px 10px rgba(25,31,55,.22),inset 0 1px #fff;
+}
+.utu-cassette__label::before {
+    content:"";position:absolute;left:0;right:0;top:0;height:5px;
+    background:linear-gradient(90deg,#30bf97 0 25%,#30348c 25% 100%);
+}
+.utu-cassette__label-top {
+    position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;
+    gap:.5rem;padding:3.3% 4% 0;
+}
+.utu-cassette__brand {
+    color:#30348c;font:800 clamp(5px,.7vw,9px)/1.25 var(--font-sans);
+    letter-spacing:.08em;
+}
+.utu-cassette__edition {
+    color:#69708a;font:700 clamp(4px,.55vw,7px) var(--font-sans);
+    letter-spacing:.08em;white-space:nowrap;
+}
+.utu-cassette__wordmark {
+    display:block;position:relative;z-index:1;text-align:center;
+    margin-top:1.4%;color:#20243d;
+    font:800 clamp(22px,3.2vw,39px)/1.02 var(--font-display);
+    letter-spacing:-.055em;
+}
+.utu-cassette__wordmark b {
+    color:#fff;background:var(--color-primary);
+    padding:.02em .16em;border-radius:3px;
+}
+.utu-cassette__subtitle {
+    display:block;position:relative;z-index:1;text-align:center;
+    color:#66708a;font:700 clamp(5px,.62vw,8px) var(--font-sans);
+    letter-spacing:.19em;margin-top:.8%;
+}
+.utu-cassette__window {
+    position:absolute;left:15%;right:15%;top:35%;height:43%;
+    display:flex;align-items:center;justify-content:space-around;
+    padding-inline:5%;
+    border:6px solid #c5cbbd;border-radius:4px;
+    background:linear-gradient(180deg,#14182a,#42475a 48%,#15192a);
+    box-shadow:inset 0 0 14px #000,0 2px 3px #fff9,0 0 0 1px #727a70;
+}
+.utu-cassette__reel {
+    position:relative;width:27%;aspect-ratio:1;border-radius:50%;
+    border:5px solid #cbd1c0;
+    background:repeating-conic-gradient(#30348c 0 10deg,#e1e4d6 11deg 16deg,#48506d 17deg 30deg);
+    box-shadow:0 0 0 3px #252941,inset 0 0 0 5px #9ba28e,0 1px 4px #000;
+}
+.utu-cassette__reel::before {
+    content:"";position:absolute;inset:25%;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#fff,#d9dfd0 70%);
+    border:4px solid #30348c;box-shadow:inset 0 0 0 3px #87927f;
+}
+.utu-cassette__reel i {
+    position:absolute;z-index:2;width:13%;height:13%;left:43.5%;top:43.5%;
+    border-radius:50%;background:#20243d;border:1px solid #fff8;
+}
+.utu-cassette__tape-gap {
+    height:100%;width:22%;
+    background:linear-gradient(90deg,#161a2b,#b1b79f 50%,#161a2b);
+    opacity:.72;box-shadow:0 0 8px #0008;
+}
+.utu-cassette__label-foot {
+    position:absolute;bottom:3%;left:4%;right:4%;
+    display:flex;justify-content:space-between;align-items:center;gap:.3rem;
+    color:#fff;font:700 clamp(4px,.57vw,7px) var(--font-sans);letter-spacing:.1em;
+}
+.utu-cassette__lower {
+    position:relative;height:15%;width:76%;margin:2.4% auto 0;
+    display:flex;align-items:center;justify-content:space-between;padding:0 3%;
+    border:2px solid #8b9383;border-radius:2px;
+    background:linear-gradient(180deg,#a9b19e,#e4e8d8 42%,#a2aa96);
+    box-shadow:inset 0 2px 5px #fff9,0 1px 2px #30384466;
+}
+.utu-cassette__hub {
+    display:block;width:12%;aspect-ratio:1;border-radius:50%;
+    border:3px solid #626a62;
+    background:radial-gradient(circle,#252941 0 23%,#d4dac9 26% 42%,#4d5660 45% 60%,#aeb7a5 62%);
+}
+.utu-cassette__tape-slot {
+    display:block;width:48%;height:48%;border:2px solid #737c70;
+    background:linear-gradient(180deg,#343b4a,#171d2d);
+    box-shadow:inset 0 0 0 2px #aab39e;
+}
+.utu-cassette__signature {
+    position:absolute;bottom:1.15%;left:0;right:0;text-align:center;
+    color:#303b67;font:800 clamp(4px,.55vw,7px) var(--font-sans);
+    letter-spacing:.17em;
+}
+.himno-player__art-caption {
+    display:flex;align-items:center;gap:.7rem;margin:1.65rem 0 0;
+    color:rgba(255,255,255,.45);font:600 .6rem var(--font-sans);
+    letter-spacing:.2em;text-align:center;
+}
+.himno-player__art-caption span {
+    display:block;width:1.25rem;height:1px;background:rgba(126,224,194,.55);
+}
+.himno-player.is-playing .utu-cassette {
+    transform:perspective(900px) rotateY(0) rotateZ(0) translateY(-5px);
+    filter:drop-shadow(0 12px 12px rgba(48,191,151,.12));
+}
+.himno-player.is-playing .utu-cassette__reel {
+    animation:utuReelSpin 2.3s linear infinite;
+}
+.himno-player.is-playing .utu-cassette__reel--right {animation-duration:2.05s}
+@keyframes utuReelSpin {to{transform:rotate(360deg)}}
+
+/* Player controls: jerarquía y volumen de equipo real. */
+.himno-player__main {gap:clamp(1rem,2vw,1.35rem)}
+.himno-player__head {gap:.6rem}
+.himno-player__eyebrow {color:#9ca8c9;letter-spacing:.16em;font-size:.68rem}
+.himno-player__title {max-width:22ch;font-size:clamp(1.45rem,1.1rem + 1.6vw,2.15rem);line-height:1.08;letter-spacing:-.045em}
+.himno-player__meta {color:#aeb5cb;line-height:1.6}
+.himno-player__meta strong {color:#fff}
+.himno-player__wave-wrap {gap:.55rem}
+.himno-player__wave {height:clamp(54px,6vw,70px);padding:.35rem 0}
+.himno-player__bar {border-radius:3px;opacity:.9}
+.himno-player__times {color:#b2bad0;font-size:.72rem}
+.himno-player__controls {align-items:center;padding-top:.35rem}
+.himno-player__controls-main {gap:clamp(.75rem,2vw,1.2rem)}
+.himno-player__btn {min-height:42px;border-radius:8px;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.13)}
+.himno-player__btn:hover {background:rgba(255,255,255,.13);border-color:rgba(126,224,194,.42)}
+.himno-player__btn--skip {width:42px;height:42px}
+.himno-player__play {width:62px;height:62px;background:linear-gradient(145deg,#58d6b1,#23a780);box-shadow:0 10px 28px rgba(48,191,151,.35),inset 0 1px #fff8}
+.himno-player__play:hover {transform:translateY(-3px) scale(1.04)}
+.himno-player__controls-side {gap:.55rem}
+.himno-player__volume {
+    display:grid;grid-template-columns:auto minmax(60px,1fr) auto;
+    align-items:center;gap:.75rem;
+    padding:.8rem .95rem;border:1px solid rgba(255,255,255,.1);
+    border-radius:9px;background:rgba(255,255,255,.045);
+    color:#c1c8da;font-size:.76rem;
+}
+.himno-player__volume-icon {width:18px;height:18px;color:#7ee0c2}
+.himno-player__volume label {white-space:nowrap;font-weight:600}
+.himno-player__volume input {
+    width:100%;min-width:0;accent-color:#30bf97;cursor:pointer;
+}
+.himno-player__volume output {
+    min-width:3ch;text-align:right;color:#fff;font-weight:700;
+    font-variant-numeric:tabular-nums;
+}
+.himno-player__now {
+    min-height:88px;padding:1rem 1.1rem;
+    border:1px solid rgba(126,224,194,.17);
+    background:linear-gradient(105deg,rgba(48,191,151,.12),rgba(255,255,255,.035));
+}
+.himno-player__now-label {color:#7ee0c2}
+.himno-player__now-line {font-size:clamp(1.05rem,.95rem + .6vw,1.35rem);line-height:1.4}
+.himno-player__hint {color:rgba(255,255,255,.48)}
+.himno-player__notice {padding:.8rem 1rem;border-radius:8px;background:rgba(255,255,255,.06)}
+.himno-player.is-playing .himno-player__live span {background:#7ee0c2}
+.himno-player__play:focus-visible,.himno-player__btn:focus-visible,.himno-player__wave:focus-visible {
+    outline:2px solid #7ee0c2;outline-offset:4px;
+}
+
+/* Datos: franja de metadatos más limpia y editorial. */
+.himno-facts {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    border:1px solid rgba(48,52,140,.1);border-radius:12px;
+    background:#fff;box-shadow:0 8px 28px rgba(15,18,38,.045);
+}
+.himno-facts__item {padding:1.15rem clamp(.9rem,2vw,1.4rem);border-color:#e9ebf2}
+.himno-facts__label {color:var(--color-accent-text);letter-spacing:.12em}
+.himno-facts__value {line-height:1.45}
+@media(min-width:768px){
+    .himno-facts {grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* Letra: tratamiento de lectura de documento institucional. */
+.himno-lyrics {
+    position:relative;overflow:hidden;
+    padding-block:clamp(4rem,7vw,6.5rem);
+    background:
+        radial-gradient(ellipse 40rem 25rem at 100% 0%,rgba(48,191,151,.07),transparent 72%),
+        linear-gradient(180deg,#f5f7fb 0%,#fff 100%);
+}
+.himno-lyrics::before {
+    content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+    background:linear-gradient(180deg,var(--color-primary),var(--color-secondary));
+}
+.himno-lyrics > .container {position:relative;z-index:1;max-width:1100px}
+.himno-lyrics__head {max-width:760px;margin-inline:auto}
+.himno-lyrics__eyebrow {color:var(--color-accent-text);letter-spacing:.15em}
+.himno-lyrics__title {color:var(--color-ink);letter-spacing:-.05em}
+.himno-tabs {
+    width:min(100%,420px);padding:.35rem;gap:.35rem;
+    background:#fff;border:1px solid #e4e7f0;border-radius:9px;
+    box-shadow:0 5px 18px rgba(15,18,38,.045);
+}
+.himno-tabs [role="tab"] {
+    flex:1;min-height:46px;border-radius:6px;
+    font-size:.9rem;font-weight:700;letter-spacing:-.01em;
+}
+.himno-tabs [role="tab"][aria-selected="true"] {
+    background:var(--color-primary);box-shadow:0 4px 10px rgba(48,52,140,.18);
+}
+.himno-static {
+    gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr));
+}
+.himno-stanza {
+    position:relative;gap:.9rem;padding:clamp(1.25rem,2vw,1.7rem);
+    background:#fff;border:1px solid #e6e9f1;border-radius:11px;
+    box-shadow:0 8px 24px rgba(15,18,38,.035);
+}
+.himno-stanza::before {
+    content:"";position:absolute;top:0;left:1.25rem;right:1.25rem;height:3px;
+    background:linear-gradient(90deg,var(--color-primary),var(--color-secondary));
+    border-radius:0 0 3px 3px;
+}
+.himno-stanza__title {color:var(--color-primary);letter-spacing:.12em}
+.himno-stanza__lines {gap:.42rem}
+.himno-stanza__line {font-size:.96rem;line-height:1.68;color:#34394d}
+.himno-karaoke {
+    max-height:540px;padding:.5rem clamp(.2rem,1vw,.8rem) .5rem 0;
+    scroll-padding-block:42%;
+}
+.himno-karaoke__line {
+    padding:.72rem 1rem;margin-bottom:.4rem;
+    border-left:3px solid transparent;border-radius:0 7px 7px 0;
+    font-size:clamp(1rem,.96rem + .22vw,1.13rem);
+    line-height:1.65;
+}
+.himno-karaoke__line.is-active {
+    color:var(--color-primary);border-left-color:var(--color-secondary);
+    background:linear-gradient(90deg,rgba(48,191,151,.13),rgba(48,191,151,.025));
+    font-weight:750;
+}
+.himno-karaoke__line.is-past {color:#777e94}
+
+/* Ajustes tablet y móvil: cassette siempre visible, sin overflow. */
+@media(max-width:899px){
+    .himno-player__card {grid-template-columns:minmax(0,1fr);gap:1.5rem}
+    .himno-player__art--cassette {max-width:min(100%,510px);padding:.25rem 1rem .5rem}
+    .himno-player__main {width:100%}
+    .himno-player__title {max-width:30ch}
+}
+@media(max-width:767px){
+    .himno-hero::after {right:-5rem;top:7rem;width:12rem;opacity:.55}
+    .himno-hero__inner {padding-top:1rem}
+    .himno-hero__title {font-size:clamp(2.5rem,10vw,4rem);max-width:12ch}
+    .himno-hero__credit {display:flex;align-items:flex-start;flex-direction:column;gap:.15rem}
+    .himno-player__card {padding:1.1rem;border-radius:13px}
+    .himno-player__art--cassette {padding:.1rem .1rem .35rem}
+    .utu-cassette {transform:perspective(900px) rotateY(0) rotateZ(-1deg);border-radius:9px 9px 14px 14px}
+    .himno-player__art-caption {margin-top:1rem;font-size:.52rem}
+    .himno-player__controls {flex-direction:row;align-items:center}
+    .himno-player__controls-main {gap:.65rem}
+    .himno-player__controls-side {gap:.4rem}
+    .himno-player__play {width:56px;height:56px}
+    .himno-player__btn--skip {width:38px;height:38px}
+    .himno-player__btn--download {padding:.45rem .6rem}
+    .himno-player__volume {grid-template-columns:auto auto minmax(55px,1fr) auto;gap:.5rem;padding:.7rem}
+    .himno-player__volume label {font-size:.72rem}
+    .himno-player__volume-icon {width:16px;height:16px}
+    .himno-facts {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .himno-static {grid-template-columns:1fr;gap:.85rem}
+    .himno-stanza {padding:1.2rem}
+    .himno-lyrics {padding-block:3.5rem}
+}
+@media(max-width:390px){
+    .himno-player__controls {gap:.5rem}
+    .himno-player__controls-main {gap:.4rem}
+    .himno-player__btn--speed {min-width:46px;padding:.4rem}
+    .himno-player__btn--download {font-size:.7rem}
+    .himno-player__volume {grid-template-columns:auto minmax(0,1fr) auto}
+    .himno-player__volume label {display:none}
+}
+@media(prefers-reduced-motion:reduce){
+    .utu-cassette,.utu-cassette__reel,.himno-player__art-glow {animation:none!important;transition:none!important}
+}
