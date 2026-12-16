@@ -1,1464 +1,680 @@
 /* ============================================================
-   pages/himno.css — Página del Himno institucional UTU (v3)
-   ------------------------------------------------------------
-   · Hero alineado con Bienvenida (mismo padding y estructura)
-   · Badge circular tipo vinilo con barras radiales y rotación
-   · Player premium con waveform y controles completos
-   · Estados .is-playing / .is-unavailable corregidos
+   HIMNO UTU — Dirección visual: archivo sonoro cinematográfico
+   Sistema editorial, cassette 3D, controles y lectura sincronizada.
    ============================================================ */
 
-/* ============================================================
-   1. HERO
-   ============================================================ */
+.himno {
+    --himno-ink: #10162d;
+    --himno-night: #10172b;
+    --himno-blue: #30348c;
+    --himno-green: #30bf97;
+    --himno-mint: #8be3c7;
+    --himno-paper: #f5f6f8;
+    --himno-muted: #687087;
+    color: var(--color-ink, var(--himno-ink));
+    overflow: clip;
+}
+
+/* HERO — una sola idea, tipografía protagonista */
 .himno-hero {
     position: relative;
-    padding-top: var(--header-h);
-    padding-bottom: clamp(3rem, 6vw, 5rem);
-    background-color: var(--color-surface);
-    overflow: hidden;
     isolation: isolate;
+    overflow: hidden;
+    padding: calc(var(--header-h, 5rem) + 1.4rem) 0 clamp(4.5rem, 9vw, 8rem);
+    background:
+        radial-gradient(ellipse at 88% 20%, rgba(48,191,151,.13), transparent 32%),
+        radial-gradient(ellipse at 8% 92%, rgba(48,52,140,.08), transparent 38%),
+        linear-gradient(135deg, #fbfcfd 0%, #f1f3f7 100%);
 }
-
-.himno-hero::before {
+.himno-hero::before,
+.himno-hero::after {
     content: "";
     position: absolute;
-    inset: 0;
+    z-index: -1;
     pointer-events: none;
-    z-index: 0;
-    background:
-        radial-gradient(ellipse 80% 60% at 100% 0%,
-            rgba(48, 191, 151, 0.09) 0%, transparent 60%),
-        radial-gradient(ellipse 70% 50% at 0% 100%,
-            rgba(48, 52, 140, 0.06) 0%, transparent 60%);
 }
-
-/* Mismo patrón que .welcome-hero__inner: el breadcrumb vive
-   DENTRO del bloque que aporta el respiro bajo el header. */
-.himno-hero__inner {
-    position: relative;
-    z-index: 1;
-    padding-top: clamp(1.25rem, 2.5vw, 2rem);
+.himno-hero::before {
+    width: min(54vw, 720px);
+    aspect-ratio: 1;
+    right: -15%;
+    top: 5%;
+    border: 1px solid rgba(48,52,140,.09);
+    border-radius: 50%;
+    box-shadow: 0 0 0 42px rgba(48,52,140,.025), 0 0 0 88px rgba(48,52,140,.018), 0 0 0 136px rgba(48,52,140,.012);
 }
-
-.himno-hero__breadcrumbs {
-    padding-block: 0;
-    margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+.himno-hero::after {
+    width: 34rem;
+    height: 34rem;
+    right: 3%;
+    top: 12%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(48,191,151,.12), transparent 68%);
+    filter: blur(12px);
 }
-
-.himno-hero__content {
-    max-width: 62rem;
-}
-
+.himno-hero__inner { position: relative; z-index: 1; padding-top: 0; }
+.himno-hero__breadcrumbs { margin-bottom: clamp(3.2rem, 7vw, 6.4rem); }
+.himno-hero__content { max-width: 900px; }
 .himno-hero__eyebrow {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 0.75rem;
-    font-size: var(--fs-xs);
-    font-weight: 500;
-    letter-spacing: 0.24em;
+    flex-wrap: wrap;
+    gap: .7rem;
+    margin: 0 0 clamp(1.4rem, 3vw, 2.2rem);
+    color: #535d78;
+    font-size: .69rem;
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: .16em;
     text-transform: uppercase;
-    color: var(--color-muted);
-    margin: 0 0 clamp(1.25rem, 2.5vw, 2rem);
-    line-height: 1;
 }
-.himno-hero__eyebrow::before {
-    content: "";
-    display: inline-block;
+.himno-hero__eyebrow::before { content: ""; width: 2.2rem; height: 2px; background: var(--himno-green); }
+.himno-hero__eyebrow-mark {
+    display: inline-grid;
+    place-items: center;
     width: 2rem;
-    height: 1px;
-    background-color: var(--color-secondary);
-    flex-shrink: 0;
+    height: 2rem;
+    border: 1px solid rgba(48,52,140,.22);
+    border-radius: 50%;
+    color: var(--himno-blue);
+    font-size: .58rem;
+    letter-spacing: .04em;
 }
-
+.himno-hero__eyebrow-location { color: #8990a2; font-weight: 600; }
 .himno-hero__title {
-    font-family: var(--font-display);
-    font-size: clamp(2.5rem, 1.3rem + 5vw, 5.5rem);
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 1.02;
-    color: var(--color-ink);
-    margin: 0 0 clamp(1.5rem, 3vw, 2rem);
+    max-width: 10ch;
+    margin: 0 0 clamp(1.4rem, 3vw, 2rem);
+    color: var(--himno-ink);
+    font-family: var(--font-display, "Manrope", sans-serif);
+    font-size: clamp(4rem, 1.8rem + 7.2vw, 8.3rem);
+    font-weight: 800;
+    line-height: .91;
+    letter-spacing: -.085em;
     text-wrap: balance;
 }
-
 .himno-hero__title-accent {
     display: block;
-    background: linear-gradient(135deg,
-        var(--color-primary) 0%,
-        var(--color-secondary) 100%);
-    -webkit-background-clip: text;
+    color: var(--himno-blue);
+    background: linear-gradient(105deg, #30348c 8%, #258f83 88%);
     background-clip: text;
-    color: transparent;
+    -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    margin-top: 0.1em;
 }
-
 .himno-hero__lead {
-    max-width: 56ch;
-    font-size: clamp(1.0625rem, 0.95rem + 0.55vw, 1.25rem);
-    line-height: 1.6;
-    color: var(--color-muted);
-    margin: 0 0 clamp(1.5rem, 3vw, 2rem);
+    max-width: 48ch;
+    margin: 0 0 1.8rem;
+    color: #606a80;
+    font-size: clamp(1.04rem, .96rem + .45vw, 1.22rem);
+    line-height: 1.75;
+    text-wrap: pretty;
 }
-
 .himno-hero__credit {
     display: inline-flex;
     flex-wrap: wrap;
+    gap: .35rem .55rem;
     align-items: baseline;
-    gap: 0.375rem;
-    padding: 0.75rem 1.125rem;
-    background-color: var(--color-surface-alt);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
-    font-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
-    color: var(--color-muted);
     margin: 0;
-    line-height: 1.5;
+    padding: .85rem 0 0;
+    border: 0;
+    border-top: 1px solid rgba(48,52,140,.2);
+    border-radius: 0;
+    background: transparent;
+    color: #737b8f;
+    font-size: .86rem;
 }
-.himno-hero__credit strong {
-    color: var(--color-ink);
-    font-weight: 600;
-    letter-spacing: -0.005em;
-}
+.himno-hero__credit span { font-size: .78rem; letter-spacing: .025em; }
+.himno-hero__credit strong { color: var(--himno-ink); font-weight: 800; }
 
-@media (min-width: 1024px) {
-    .himno-hero__inner {
-        padding-top: clamp(1.5rem, 3vw, 2.5rem);
-    }
-}
-
-/* ============================================================
-   2. PLAYER PREMIUM
-   ============================================================ */
+/* REPRODUCTOR — escena oscura con profundidad */
 .himno-player {
     position: relative;
-    padding-block: clamp(2rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem);
-    background-color: var(--color-surface);
+    z-index: 2;
+    margin: clamp(-2rem, -3vw, -1rem) 0 0;
+    padding: 0 0 clamp(4.5rem, 8vw, 7rem);
+    background: linear-gradient(180deg, transparent 0 2rem, #f5f6f8 2rem 100%);
 }
-
+.himno-player > .container { max-width: 1320px; }
 .himno-player__card {
     position: relative;
     display: grid;
-    grid-template-columns: 1fr;
-    gap: clamp(1.5rem, 3vw, 2.5rem);
-    padding: clamp(1.25rem, 3vw, 2.25rem);
-    background:
-        radial-gradient(ellipse 60% 80% at 0% 0%,
-            rgba(48, 191, 151, 0.18) 0%, transparent 55%),
-        radial-gradient(ellipse 70% 90% at 100% 100%,
-            rgba(48, 52, 140, 0.35) 0%, transparent 55%),
-        linear-gradient(145deg, #1a1d3d 0%, #0f1226 100%);
-    border-radius: var(--radius-xl);
-    color: #FFFFFF;
+    grid-template-columns: minmax(320px, .92fr) minmax(0, 1.08fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5.5rem);
+    min-height: 520px;
+    padding: clamp(2rem, 5vw, 4.8rem);
     overflow: hidden;
     isolation: isolate;
-    box-shadow:
-        0 30px 80px -30px rgba(15, 18, 38, 0.6),
-        0 12px 28px -10px rgba(15, 18, 38, 0.4);
+    color: #fff;
+    background:
+        radial-gradient(ellipse at 17% 45%, rgba(48,191,151,.16), transparent 35%),
+        radial-gradient(ellipse at 100% 0%, rgba(68,78,164,.3), transparent 42%),
+        linear-gradient(132deg, #172039 0%, #10172b 52%, #0b1020 100%);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 26px;
+    box-shadow: 0 38px 90px -42px rgba(13,19,43,.68), 0 10px 30px rgba(13,19,43,.12);
 }
-
 .himno-player__card::before {
     content: "";
     position: absolute;
     inset: 0;
-    pointer-events: none;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-    background-size: 22px 22px;
-    mask-image: radial-gradient(ellipse at 50% 50%, #000 30%, transparent 75%);
-    -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 30%, transparent 75%);
     z-index: -1;
+    opacity: .22;
+    pointer-events: none;
+    background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: 46px 46px;
+    mask-image: linear-gradient(110deg, #000, transparent 80%);
 }
-
-@media (min-width: 900px) {
-    .himno-player__card {
-        grid-template-columns: minmax(200px, 300px) 1fr;
-        gap: clamp(2rem, 4vw, 3rem);
-        align-items: center;
-    }
+.himno-player__card::after {
+    content: "UTU";
+    position: absolute;
+    z-index: -1;
+    right: -1rem;
+    bottom: -7.5rem;
+    color: rgba(255,255,255,.025);
+    font: 800 clamp(16rem, 32vw, 31rem)/1 var(--font-display, "Manrope", sans-serif);
+    letter-spacing: -.12em;
+    pointer-events: none;
 }
-
-/* ---------- Portada: badge circular tipo vinilo ---------- */
 .himno-player__art {
     position: relative;
-    width: 100%;
-    max-width: 240px;
-    margin: 0 auto;
-    aspect-ratio: 1 / 1;
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 100%;
+    max-width: 560px;
+    aspect-ratio: 1.2 / 1;
+    margin: 0 auto;
+    perspective: 1400px;
+    transform-style: preserve-3d;
 }
-
-@media (min-width: 900px) {
-    .himno-player__art {
-        max-width: none;
-    }
-}
-
 .himno-player__art-glow {
     position: absolute;
-    inset: 6%;
+    inset: 13%;
     border-radius: 50%;
-    background: radial-gradient(circle,
-        rgba(48, 191, 151, 0.35) 0%,
-        rgba(48, 52, 140, 0.15) 40%,
-        transparent 70%);
-    filter: blur(20px);
-    opacity: 0.55;
-    transition: opacity 0.8s var(--ease-out);
-    z-index: 0;
+    background: radial-gradient(circle, rgba(48,191,151,.34), rgba(48,52,140,.18) 42%, transparent 72%);
+    filter: blur(32px);
+    opacity: .8;
+    transition: opacity .7s ease, transform .7s ease;
 }
-
-.himno-player.is-playing .himno-player__art-glow {
-    opacity: 1;
-    animation: himnoPlayerPulse 3s ease-in-out infinite;
-}
-
-@keyframes himnoPlayerPulse {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50%      { transform: scale(1.06); opacity: 0.7; }
-}
-
-.himno-badge {
+.himno-player.is-playing .himno-player__art-glow { opacity: 1; transform: scale(1.13); animation: cassetteGlow 3.8s ease-in-out infinite; }
+@keyframes cassetteGlow { 50% { opacity: .65; transform: scale(.96); } }
+.utu-cassette {
+    --cassette-tilt-x: 0deg;
+    --cassette-tilt-y: -8deg;
+    --cassette-lift: 0px;
     position: relative;
-    width: 100%;
-    height: 100%;
-    z-index: 1;
-}
-
-.himno-badge-svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-    opacity: 0;
-    transform: scale(0.94);
-    transition:
-        opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
-    overflow: visible;
-}
-.himno-badge.is-visible .himno-badge-svg {
-    opacity: 1;
-    transform: scale(1);
-}
-
-/* Grupo rotatorio (anillos + barras). Centro del viewBox: 250,250 */
-.himno-badge-rotor {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: himnoBadgeRotate 60s linear infinite;
-    animation-play-state: paused;
+    width: min(100%, 520px);
+    aspect-ratio: 1.58 / 1;
+    padding: 4.8% 5.5% 5.5%;
+    border: 1px solid rgba(255,255,255,.56);
+    border-radius: 15px 15px 24px 24px;
+    background:
+        linear-gradient(145deg, rgba(255,255,255,.95), rgba(198,205,211,.96) 42%, rgba(128,139,151,.98) 100%);
+    box-shadow:
+        0 32px 48px -20px rgba(0,0,0,.62),
+        0 12px 22px rgba(0,0,0,.28),
+        inset 0 2px 2px rgba(255,255,255,.95),
+        inset 0 -7px 12px rgba(28,37,55,.2);
+    transform: perspective(1200px) rotateX(var(--cassette-tilt-x)) rotateY(var(--cassette-tilt-y)) translateY(var(--cassette-lift)) rotateZ(-1deg);
+    transform-style: preserve-3d;
+    transition: transform .28s cubic-bezier(.2,.7,.2,1), filter .4s ease;
     will-change: transform;
 }
-.himno-player.is-playing .himno-badge-rotor {
-    animation-play-state: running;
+.utu-cassette::before {
+    content: "";
+    position: absolute;
+    inset: 2.2%;
+    border: 1px solid rgba(48,56,70,.22);
+    border-radius: 10px 10px 18px 18px;
+    box-shadow: inset 0 1px 2px rgba(255,255,255,.8);
+    pointer-events: none;
 }
-
-@keyframes himnoBadgeRotate {
-    to { transform: rotate(360deg); }
+.utu-cassette::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(118deg, rgba(255,255,255,.5), transparent 28% 72%, rgba(25,35,52,.16));
+    mix-blend-mode: screen;
 }
-
-.himno-badge-center text {
-    font-family: "Manrope", "Inter", sans-serif;
+.utu-cassette__screw {
+    position: absolute;
+    z-index: 3;
+    width: 2.3%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #f9fbfc 0 12%, #687383 18% 48%, #d8dce0 55% 65%, #657080 75%);
+    box-shadow: 0 1px 2px rgba(0,0,0,.4);
 }
-
-/* ---------- Contenido principal ---------- */
-.himno-player__main {
+.utu-cassette__screw--one { top: 6%; left: 5%; }
+.utu-cassette__screw--two { top: 6%; right: 5%; }
+.utu-cassette__screw--three { bottom: 7%; left: 5%; }
+.utu-cassette__screw--four { bottom: 7%; right: 5%; }
+.utu-cassette__label {
     position: relative;
-    z-index: 1;
     display: flex;
     flex-direction: column;
-    gap: clamp(1rem, 2vw, 1.5rem);
-    min-width: 0;
-}
-
-.himno-player__head {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-}
-
-.himno-player__eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.625rem;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.65);
-    margin: 0;
-    line-height: 1;
-}
-
-.himno-player__live {
-    display: inline-flex;
-    align-items: flex-end;
-    gap: 2px;
-    height: 14px;
-    opacity: 0;
-    transition: opacity 0.3s;
-}
-.himno-player__live span {
-    display: block;
-    width: 3px;
-    height: 30%;
-    border-radius: 2px;
-    background-color: #7EE0C2;
-}
-.himno-player.is-playing .himno-player__live { opacity: 1; }
-.himno-player.is-playing .himno-player__live span:nth-child(1) { animation: himnoLive 0.9s ease-in-out infinite; }
-.himno-player.is-playing .himno-player__live span:nth-child(2) { animation: himnoLive 0.9s ease-in-out 0.15s infinite; }
-.himno-player.is-playing .himno-player__live span:nth-child(3) { animation: himnoLive 0.9s ease-in-out 0.30s infinite; }
-.himno-player.is-playing .himno-player__live span:nth-child(4) { animation: himnoLive 0.9s ease-in-out 0.45s infinite; }
-
-@keyframes himnoLive {
-    0%, 100% { height: 30%; }
-    50%      { height: 100%; }
-}
-
-.himno-player__title {
-    font-family: var(--font-display);
-    font-size: clamp(1.375rem, 1.1rem + 1.5vw, 2rem);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.15;
-    color: #FFFFFF;
-    margin: 0;
-    text-wrap: balance;
-}
-
-.himno-player__meta {
-    font-size: var(--fs-sm);
-    color: rgba(255, 255, 255, 0.6);
-    margin: 0;
-    line-height: 1.4;
-}
-.himno-player__meta strong {
-    color: rgba(255, 255, 255, 0.92);
-    font-weight: 600;
-}
-
-/* ---------- Waveform ---------- */
-.himno-player__wave-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-}
-
-.himno-player__wave {
-    position: relative;
-    width: 100%;
-    height: 64px;
-    cursor: pointer;
-    user-select: none;
-    touch-action: none;
-    outline: none;
-    border-radius: 4px;
-    transition: box-shadow 0.2s;
-}
-.himno-player__wave:focus-visible {
-    box-shadow: 0 0 0 2px #7EE0C2;
-}
-
-.himno-player__wave-bars {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    width: 100%;
+    justify-content: space-between;
     height: 100%;
+    padding: 3.8% 5.2% 3%;
+    overflow: hidden;
+    border: 1px solid rgba(12,22,48,.2);
+    border-radius: 7px;
+    background:
+        linear-gradient(165deg, rgba(255,255,255,.97), rgba(238,242,238,.96) 62%, rgba(217,226,222,.97));
+    box-shadow: inset 0 1px 5px rgba(255,255,255,.95), 0 2px 4px rgba(19,28,47,.15);
+    color: #1b2340;
 }
-
-.himno-player__bar {
-    flex: 1 1 0;
-    min-width: 1px;
-    min-height: 2px;
-    border-radius: 2px;
-    background-color: rgba(255, 255, 255, 0.22);
-    transition:
-        background-color 0.18s ease,
-        transform 0.18s ease;
+.utu-cassette__label::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, #30348c 0 68%, #30bf97 68% 100%);
 }
-
-.himno-player__bar.is-active {
-    background: linear-gradient(180deg, #7EE0C2 0%, #30BF97 100%);
-    box-shadow: 0 0 6px rgba(48, 191, 151, 0.35);
+.utu-cassette__label-top,
+.utu-cassette__label-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+    color: #657086;
+    font-size: clamp(.35rem, .62vw, .57rem);
+    font-weight: 800;
+    letter-spacing: .1em;
 }
-
-.himno-player__wave:hover .himno-player__bar {
-    background-color: rgba(255, 255, 255, 0.32);
+.utu-cassette__brand { color: #27314d; font-size: clamp(.35rem, .7vw, .63rem); font-weight: 900; letter-spacing: .12em; }
+.utu-cassette__edition { white-space: nowrap; }
+.utu-cassette__wordmark {
+    display: block;
+    margin: 2% 0 0;
+    color: #1c2543;
+    font: 800 clamp(1.25rem, 3.5vw, 3.2rem)/.95 var(--font-display, "Manrope", sans-serif);
+    letter-spacing: -.065em;
 }
-.himno-player__wave:hover .himno-player__bar.is-active {
-    background: linear-gradient(180deg, #A8F0D8 0%, #30BF97 100%);
-}
-
-.himno.is-unavailable .himno-player__wave {
-    cursor: not-allowed;
-    opacity: 0.35;
-}
-
-.himno-player__times {
+.utu-cassette__wordmark b { color: #279e81; }
+.utu-cassette__subtitle { margin-top: -1.2%; color: #68728a; font-size: clamp(.38rem, .8vw, .7rem); font-weight: 800; letter-spacing: .27em; }
+.utu-cassette__window {
     display: flex;
     align-items: center;
-    gap: 0.375rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: rgba(255, 255, 255, 0.55);
-    font-variant-numeric: tabular-nums;
-    line-height: 1;
+    justify-content: space-around;
+    width: 72%;
+    height: 35%;
+    min-height: 40px;
+    margin: 1.5% auto 1%;
+    padding: 1.5% 5%;
+    border: 1px solid rgba(20,29,51,.45);
+    border-radius: 7px;
+    background: linear-gradient(180deg, #222b3a, #080e1a 55%, #303b49);
+    box-shadow: inset 0 4px 9px rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.8);
 }
-.himno-player__times-sep { opacity: 0.4; }
-
-/* ---------- Controles ---------- */
-.himno-player__controls {
+.utu-cassette__reel {
+    position: relative;
+    width: 29%;
+    aspect-ratio: 1;
+    border: 3px solid #b8c0b8;
+    border-radius: 50%;
+    background: repeating-conic-gradient(#dce3d9 0deg 12deg, #78858a 12deg 24deg);
+    box-shadow: 0 0 0 4px #202a38, inset 0 0 0 3px #202a38;
+    animation-play-state: paused;
+}
+.utu-cassette__reel::before {
+    content: "";
+    position: absolute;
+    inset: 27%;
+    border: 3px solid #30348c;
+    border-radius: 50%;
+    background: radial-gradient(circle, #202b39 0 24%, #d6ded6 27% 52%, #606e78 56% 100%);
+}
+.utu-cassette__reel i {
+    position: absolute;
+    z-index: 2;
+    inset: 43%;
+    border-radius: 50%;
+    background: #202b39;
+}
+.utu-cassette__tape-gap {
+    width: 27%;
+    height: 52%;
+    border: 1px solid #66727b;
+    background: linear-gradient(90deg, #080d17, #c1a66c 47%, #0a101c);
+    opacity: .85;
+}
+.utu-cassette__label-foot { padding-top: 1%; border-top: 1px solid rgba(35,47,69,.18); }
+.utu-cassette__lower {
+    position: absolute;
+    left: 22%;
+    right: 22%;
+    bottom: -2.5%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-    padding-top: 0.25rem;
-}
-
-.himno-player__controls-main {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-}
-
-.himno-player__controls-side {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.himno-player__btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.375rem;
-    min-height: 40px;
-    padding: 0.5rem 0.75rem;
-    background-color: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: var(--radius-sm);
-    color: rgba(255, 255, 255, 0.88);
-    font-family: inherit;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    cursor: pointer;
-    text-decoration: none;
-    transition:
-        background-color 0.2s,
-        border-color 0.2s,
-        color 0.2s,
-        transform 0.2s;
-    -webkit-tap-highlight-color: transparent;
-}
-.himno-player__btn:hover,
-.himno-player__btn:focus-visible {
-    background-color: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.22);
-    color: #FFFFFF;
-    outline: none;
-    transform: translateY(-1px);
-}
-.himno-player__btn svg {
-    width: 20px;
-    height: 20px;
-    flex-shrink: 0;
-}
-
-.himno-player__btn--skip {
-    width: 40px;
-    height: 40px;
-    padding: 0;
-    border-radius: 50%;
-}
-
-.himno-player__btn--speed {
-    min-width: 52px;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.02em;
-}
-
-.himno-player__btn--download {
-    padding: 0.5rem 0.875rem;
-}
-
-.himno-player__btn-label {
-    font-size: 0.6875rem;
-    letter-spacing: 0.08em;
-    opacity: 0.85;
-}
-
-/* Play principal */
-.himno-player__play {
-    position: relative;
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #30BF97 0%, #2DA683 100%);
-    color: #FFFFFF;
-    border: none;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow:
-        0 12px 28px -8px rgba(48, 191, 151, 0.6),
-        inset 0 1px 0 rgba(255, 255, 255, 0.28);
-    transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease;
-    flex-shrink: 0;
-}
-.himno-player__play:hover,
-.himno-player__play:focus-visible {
-    transform: translateY(-2px) scale(1.03);
-    box-shadow:
-        0 16px 34px -8px rgba(48, 191, 151, 0.7),
-        inset 0 1px 0 rgba(255, 255, 255, 0.32);
-    outline: none;
-}
-.himno-player__play:focus-visible {
-    outline: 2px solid #7EE0C2;
-    outline-offset: 4px;
-}
-
-.himno-player__play-icon {
-    width: 22px;
-    height: 22px;
-}
-.himno-player__play-icon--pause { display: none; }
-.himno-player.is-playing .himno-player__play-icon--play  { display: none; }
-.himno-player.is-playing .himno-player__play-icon--pause { display: block; }
-
-/* Estado sin audio */
-.himno.is-unavailable .himno-player__play,
-.himno.is-unavailable .himno-player__btn {
-    opacity: 0.35;
-    cursor: not-allowed;
-    box-shadow: none;
-    transform: none;
-}
-.himno.is-unavailable .himno-player__btn--download {
-    pointer-events: none;
-}
-
-/* ---------- Línea en vivo (karaoke) ---------- */
-.himno-player__now {
-    padding: 0.875rem 1rem;
-    background-color: rgba(255, 255, 255, 0.045);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: var(--radius-md);
-    display: flex;
-    flex-direction: column;
-    gap: 0.375rem;
-    min-height: 76px;
-}
-
-.himno-player__now-label {
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: #7EE0C2;
-    line-height: 1;
-}
-
-.himno-player__now-line {
-    font-family: var(--font-display);
-    font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.375rem);
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    line-height: 1.35;
-    color: #FFFFFF;
-    margin: 0;
-    transition: opacity 0.3s;
-}
-.himno-player__now-line.is-idle {
-    color: rgba(255, 255, 255, 0.5);
-    font-style: italic;
-    font-weight: 400;
-}
-
-/* Hint de atajos de teclado (solo aparece en dispositivos
-   con puntero fino + hover) */
-.himno-player__hint {
-    display: none;
-    margin: 0;
-    font-size: 0.6875rem;
-    color: rgba(255, 255, 255, 0.4);
-    line-height: 1.5;
-    letter-spacing: 0.02em;
-}
-.himno-player__hint kbd {
-    display: inline-block;
-    padding: 0.125rem 0.4rem;
-    margin: 0 0.125rem;
-    background-color: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 4px;
-    font-family: inherit;
-    font-size: 0.6875rem;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.75);
-    line-height: 1.2;
-}
-@media (hover: hover) and (pointer: fine) {
-    .himno-player__hint { display: block; }
-}
-
-.himno-player__notice {
-    margin: 0;
-    font-size: var(--fs-xs);
-    font-style: italic;
-    color: rgba(255, 255, 255, 0.55);
-    line-height: 1.55;
-}
-.himno-player__notice[hidden] { display: none; }
-
-/* ---------- Franja de datos ---------- */
-.himno-facts {
-    list-style: none;
-    margin: clamp(1.5rem, 3vw, 2rem) 0 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    overflow: hidden;
-}
-
-@media (min-width: 768px) {
-    .himno-facts { grid-template-columns: repeat(4, 1fr); }
-}
-
-.himno-facts__item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.375rem;
-    padding: clamp(1rem, 2vw, 1.375rem) var(--space-md);
-    border-left: 1px solid var(--color-border);
-    border-top: 1px solid var(--color-border);
-    min-width: 0;
-}
-.himno-facts__item:nth-child(1),
-.himno-facts__item:nth-child(2) { border-top: 0; }
-.himno-facts__item:nth-child(odd) { border-left: 0; }
-
-@media (min-width: 768px) {
-    .himno-facts__item { border-top: 0; }
-    .himno-facts__item:nth-child(1) { border-left: 0; }
-    .himno-facts__item:nth-child(odd) { border-left: 1px solid var(--color-border); }
-}
-
-.himno-facts__label {
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--color-muted);
-    line-height: 1;
-}
-
-.himno-facts__value {
-    font-size: var(--fs-sm);
-    font-weight: 600;
-    color: var(--color-ink);
-    letter-spacing: -0.005em;
-    line-height: 1.4;
-    overflow-wrap: anywhere;
-}
-
-/* ============================================================
-   3. LETRA
-   ============================================================ */
-.himno-lyrics {
-    padding-block: clamp(3rem, 6vw, 5rem);
-    background-color: var(--color-surface-alt);
-}
-
-.himno-lyrics__head {
-    text-align: center;
-    margin: 0 0 clamp(2rem, 4vw, 2.75rem);
-}
-
-.himno-lyrics__eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: var(--fs-xs);
-    font-weight: 500;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: var(--color-muted);
-    margin: 0 0 1rem;
-    line-height: 1;
-}
-.himno-lyrics__eyebrow::before,
-.himno-lyrics__eyebrow::after {
-    content: "";
-    display: inline-block;
-    width: 1.5rem;
-    height: 1px;
-    background-color: var(--color-secondary);
-    flex-shrink: 0;
-}
-
-.himno-lyrics__title {
-    font-family: var(--font-display);
-    font-size: clamp(1.75rem, 1.3rem + 2vw, 3rem);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-    color: var(--color-ink);
-    margin: 0;
-}
-
-/* ---------- Tabs ---------- */
-.himno-tabs {
-    display: flex;
-    width: max-content;
-    padding: 0.375rem;
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-pill);
-    margin: 0 auto clamp(2rem, 4vw, 2.5rem);
-    gap: 0.25rem;
-}
-
-.himno-tabs [role="tab"] {
-    padding: 0.5rem 1.125rem;
-    font-size: var(--fs-sm);
-    font-weight: 600;
-    color: var(--color-muted);
-    background: transparent;
-    border: none;
-    border-radius: var(--radius-pill);
-    cursor: pointer;
-    transition:
-        background-color 0.2s ease,
-        color 0.2s ease,
-        box-shadow 0.2s ease;
-    line-height: 1.4;
-}
-.himno-tabs [role="tab"]:hover:not([aria-selected="true"]) {
-    color: var(--color-ink);
-}
-.himno-tabs [role="tab"][aria-selected="true"] {
-    background-color: var(--color-primary);
-    color: #FFFFFF;
-    box-shadow: 0 4px 12px -2px rgba(48, 52, 140, 0.35);
-}
-.himno-tabs [role="tab"]:focus-visible {
-    outline: 2px solid var(--color-secondary);
-    outline-offset: 2px;
-}
-
-/* ---------- Letra estática ---------- */
-.himno-static {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: clamp(2rem, 4vw, 3rem);
-}
-@media (min-width: 768px) {
-    .himno-static { grid-template-columns: repeat(3, 1fr); }
-}
-
-.himno-stanza {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-}
-
-.himno-stanza__title {
-    font-size: var(--fs-xs);
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--color-secondary-dark);
-    margin: 0 0 0.25rem;
-    line-height: 1;
-}
-
-.himno-stanza__lines {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-}
-
-.himno-stanza__line {
-    margin: 0;
-    font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
-    line-height: 1.6;
-    color: var(--color-text);
-}
-
-/* ---------- Karaoke ---------- */
-.himno-karaoke {
-    max-height: 460px;
-    overflow-y: auto;
-    padding-right: 0.75rem;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(48, 52, 140, 0.2) transparent;
-    scroll-behavior: smooth;
-}
-.himno-karaoke::-webkit-scrollbar { width: 4px; }
-.himno-karaoke::-webkit-scrollbar-thumb {
-    background: rgba(48, 52, 140, 0.2);
-    border-radius: 4px;
-}
-
-.himno-karaoke__line {
-    margin: 0 0 0.5rem;
-    padding: 0.5rem 1rem;
-    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
-    line-height: 1.6;
-    color: var(--color-subtle);
-    border-left: 2px solid transparent;
-    border-radius: 2px;
-    transition:
-        color 0.35s ease,
-        border-color 0.35s ease,
-        background-color 0.35s ease;
-}
-.himno-karaoke__line.is-past {
-    color: var(--color-muted);
-}
-.himno-karaoke__line.is-active {
-    color: var(--color-ink);
-    border-left-color: var(--color-secondary);
-    background-color: rgba(48, 191, 151, 0.08);
-    font-weight: 600;
-}
-
-/* ============================================================
-   4. RESPONSIVE
-   ============================================================ */
-@media (max-width: 899px) {
-    .himno-player__head { align-items: flex-start; }
-    .himno-player__art { max-width: 200px; }
-    .himno-player__play { width: 52px; height: 52px; }
-    .himno-player__play-icon { width: 20px; height: 20px; }
-    .himno-player__wave { height: 52px; }
-}
-
-@media (max-width: 480px) {
-    .himno-tabs { width: 100%; }
-    .himno-tabs [role="tab"] { flex: 1; text-align: center; }
-    .himno-player__controls {
-        flex-direction: column;
-        align-items: stretch;
-    }
-    .himno-player__controls-main,
-    .himno-player__controls-side {
-        justify-content: center;
-    }
-}
-
-/* ============================================================
-   5. MOVIMIENTO REDUCIDO
-   ============================================================ */
-@media (prefers-reduced-motion: reduce) {
-    .himno-badge-svg,
-    .himno-badge-rotor,
-    .himno-player__play,
-    .himno-player__btn,
-    .himno-player__bar,
-    .himno-karaoke__line,
-    .himno-player__live span,
-    .himno-player__art-glow {
-        animation: none !important;
-        transition: none !important;
-    }
-    .himno-badge-svg {
-        opacity: 1 !important;
-        transform: none !important;
-    }
-    .himno-karaoke { scroll-behavior: auto; }
-}
-
-/* El encabezado de la letra conserva una jerarquía clara respecto al hero. */
-.himno-lyrics__title {
-    font-size: clamp(2rem, 1.5rem + 2.4vw, 3.25rem);
-    line-height: 1.06;
-    letter-spacing: -0.035em;
-}
-
-/* UTU · Himno: lectura, controles y separación por contenido */
-.himno-player { margin-block:clamp(2.5rem,5vw,4.5rem); }
-.himno-player__card { border-radius:10px; }
-.himno-lyrics { padding-block:var(--section-space); }
-.himno-lyrics__title { max-width:18ch; line-height:1.08; text-wrap:balance; }
-.himno-tabs [role="tab"] { border-radius:6px; min-height:44px; }
-.himno-facts { margin-block:clamp(2rem,4vw,3.5rem); }
-@media(max-width:767px){
- .himno-player { margin-block:2rem; }
- .himno-lyrics { padding-block:3.75rem; }
-}
-
-
-/* ============================================================
-   UTU · CASSETTE WALKMAN — actualización visual
-   Conserva los selectores y la lógica del reproductor y karaoke.
-   ============================================================ */
-.himno-player__card {
-    grid-template-columns: minmax(250px, .82fr) minmax(0, 1.18fr);
-    align-items: center;
-    gap: clamp(1.75rem, 4vw, 3.5rem);
-    padding: clamp(1.25rem, 3vw, 2.75rem);
-    border: 1px solid rgba(255,255,255,.13);
-    border-radius: 18px;
-    background:
-        radial-gradient(ellipse at 12% 12%, rgba(48,191,151,.17), transparent 42%),
-        radial-gradient(ellipse at 95% 100%, rgba(48,52,140,.38), transparent 48%),
-        linear-gradient(145deg,#171b38 0%,#101326 58%,#191d3b 100%);
-    box-shadow: 0 24px 70px rgba(15,18,38,.2), inset 0 1px rgba(255,255,255,.08);
-}
-.himno-player__art--cassette {
-    width: 100%;
-    max-width: 430px;
-    justify-self: center;
-    aspect-ratio: 1.12;
-    display: grid;
-    place-items: center;
-    padding: clamp(.25rem,1vw,.75rem);
-}
-.himno-player__art-glow {
-    background: radial-gradient(ellipse,rgba(48,191,151,.22),rgba(48,52,140,.08) 48%,transparent 72%);
-    filter: blur(12px);
-}
-.utu-cassette {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1.48 / 1;
-    padding: 7.5% 8% 5%;
-    overflow: hidden;
-    border-radius: 13px 13px 19px 19px;
-    color: #20243d;
-    background: linear-gradient(145deg,#f4f2df 0%,#d6d9c7 48%,#eef0dc 100%);
-    box-shadow: inset 0 2px 5px rgba(255,255,255,.9), inset 0 -9px 17px rgba(35,39,60,.24), 0 22px 34px rgba(0,0,0,.34);
-    transform: rotate(-2deg);
-    transition: transform .45s cubic-bezier(.22,1,.36,1);
-}
-.utu-cassette::before {
-    content:"";position:absolute;inset:3% 3% 5%;border:1px solid rgba(35,39,60,.28);border-radius:9px;pointer-events:none;
-}
-.utu-cassette__screw {
-    position:absolute;z-index:3;width:3.2%;aspect-ratio:1;border-radius:50%;
-    background:radial-gradient(circle at 35% 30%,#7c8291,#24283e 68%);
-    box-shadow:inset 0 1px 2px #fff8;
-}
-.utu-cassette__screw--one{top:7%;left:5%}.utu-cassette__screw--two{top:7%;right:5%}
-.utu-cassette__screw--three{bottom:8%;left:5%}.utu-cassette__screw--four{bottom:8%;right:5%}
-.utu-cassette__label {
-    position:relative;height:77%;overflow:hidden;border-radius:5px;
-    background:linear-gradient(180deg,#fff 0 48%,#30348c 48% 100%);
-    box-shadow:0 3px 8px rgba(25,31,55,.24);
-}
-.utu-cassette__brand {
-    display:block;position:relative;z-index:1;padding-top:3%;text-align:center;
-    color:#30348c;font:700 clamp(6px,.78vw,9px)/1.4 var(--font-sans);letter-spacing:.12em;
-}
-.utu-cassette__label strong {
-    display:block;position:relative;z-index:1;text-align:center;color:#20243d;
-    font:800 clamp(22px,3.1vw,38px)/1.05 var(--font-display);letter-spacing:.04em;
-}
-.utu-cassette__label strong b{color:#30a982}
-.utu-cassette__window {
-    position:absolute;left:17%;right:17%;top:35%;height:42%;display:flex;align-items:center;justify-content:space-around;
-    border:5px solid #c8cbb9;background:linear-gradient(#171a2b,#41465a 48%,#171a2b);
-    box-shadow:inset 0 0 12px #000,0 2px 3px #fff8;
-}
-.utu-cassette__reel {
-    position:relative;width:27%;aspect-ratio:1;border-radius:50%;border:5px solid #c6cbb8;
-    background:repeating-conic-gradient(#30348c 0 10deg,#d7dbc9 11deg 16deg,#4c5270 17deg 30deg);
-    box-shadow:0 0 0 3px #252941,inset 0 0 0 5px #9ba28e;
-}
-.utu-cassette__reel::before{content:"";position:absolute;inset:26%;border-radius:50%;background:#e2e5d5;border:4px solid #30348c}
-.utu-cassette__reel i{position:absolute;z-index:2;width:12%;height:12%;left:44%;top:44%;border-radius:50%;background:#20243d}
-.utu-cassette__tape-gap{height:100%;width:22%;background:linear-gradient(90deg,#171a2b,#aab29d,#171a2b);opacity:.7}
-.utu-cassette__label-foot {
-    position:absolute;bottom:3%;left:4%;right:4%;display:flex;justify-content:space-between;
-    color:#fff;font:600 clamp(5px,.65vw,8px) var(--font-sans);letter-spacing:.1em;
-}
-.utu-cassette__lower {
-    height:15%;width:76%;margin:2.5% auto 0;display:flex;align-items:center;justify-content:space-between;
-    padding:0 3%;border:2px solid #858b7b;background:linear-gradient(180deg,#aeb49e,#e1e5d4 40%,#aab09a);
-    box-shadow:inset 0 2px 5px #fff8;
-}
-.utu-cassette__lower span{width:12%;aspect-ratio:1;border-radius:50%;border:3px solid #626a62;background:radial-gradient(circle,#252941 0 24%,#c4cbb4 27% 42%,#4d5660 45%)}
-.utu-cassette__lower i{width:48%;height:48%;border:2px solid #626a62;background:#41465a}
-.utu-cassette__signature {
-    position:absolute;bottom:1.2%;left:0;right:0;text-align:center;color:#303b67;
-    font:700 clamp(5px,.62vw,8px) var(--font-sans);letter-spacing:.14em;
-}
-.himno-player.is-playing .utu-cassette{transform:rotate(0) translateY(-3px)}
-.himno-player.is-playing .utu-cassette__reel{animation:utuReelSpin 2.4s linear infinite}
-.himno-player.is-playing .utu-cassette__reel--right{animation-duration:2.1s}
-@keyframes utuReelSpin{to{transform:rotate(360deg)}}
-.himno-player__volume {
-    display:flex;align-items:center;gap:.75rem;margin-top:.15rem;padding:.75rem .9rem;
-    border:1px solid rgba(255,255,255,.1);border-radius:9px;background:rgba(255,255,255,.045);
-    color:rgba(255,255,255,.7);font-size:.75rem;
-}
-.himno-player__volume label{white-space:nowrap;font-weight:600}
-.himno-player__volume input {
-    flex:1;min-width:70px;accent-color:#30BF97;cursor:pointer;
-}
-.himno-player__volume output{min-width:3ch;text-align:right;font-variant-numeric:tabular-nums;color:#fff}
-.himno-hero__credit {
-    gap:.5rem 1rem;padding:.9rem 1.1rem;border-left:4px solid var(--color-secondary);
-    border-radius:0 10px 10px 0;background:linear-gradient(90deg,rgba(48,191,151,.1),rgba(48,52,140,.035));
-    box-shadow:0 5px 18px rgba(15,18,38,.045);
-}
-.himno-hero__credit span{font-size:.82rem;letter-spacing:.025em}
-.himno-hero__credit strong{color:var(--color-primary);font-weight:800}
-.himno-lyrics__head{max-width:42rem;margin-inline:auto}
-.himno-karaoke__line{scroll-margin-block:42vh}
-@media(max-width:899px){
-    .himno-player__card{grid-template-columns:minmax(0,1fr);gap:1.25rem}
-    .himno-player__art--cassette{max-width:min(100%,390px);aspect-ratio:1.45}
-}
-@media(max-width:560px){
-    .himno-player__card{padding:1rem;border-radius:14px}
-    .himno-player__art--cassette{max-width:100%;padding:.25rem}
-    .utu-cassette{border-radius:9px 9px 13px 13px}
-    .himno-player__volume{gap:.55rem;padding:.7rem}
-    .himno-player__volume label{font-size:.7rem}
-}
-@media(prefers-reduced-motion:reduce){
-    .utu-cassette,.utu-cassette__reel{animation:none!important;transition:none!important}
-}
-
-
-/* ============================================================
-   HIMNO UTU · REDISEÑO EDITORIAL + CASSETTE WALKMAN
-   Sistema visual alineado con el inicio: Manrope, Inter,
-   azul institucional, verde UTU, superficies claras y ritmo editorial.
-   ============================================================ */
-
-/* Hero: portada editorial con una composición propia de identidad. */
-.himno-hero {
-    padding-bottom: clamp(3.5rem, 7vw, 6.5rem);
-    background:
-        radial-gradient(ellipse 42rem 28rem at 92% 8%, rgba(48,191,151,.12), transparent 68%),
-        radial-gradient(ellipse 34rem 26rem at 2% 100%, rgba(48,52,140,.055), transparent 72%),
-        linear-gradient(180deg,#fff 0%,#fbfcff 100%);
-}
-.himno-hero::after {
-    content:"";
-    position:absolute;
-    right:max(2rem,calc((100vw - var(--container-max))/2 + 2rem));
-    top:clamp(8rem,13vw,12rem);
-    width:clamp(9rem,18vw,17rem);
-    aspect-ratio:1;
-    border:1px solid rgba(48,52,140,.08);
-    border-radius:50%;
-    box-shadow:0 0 0 1.4rem rgba(48,52,140,.018),0 0 0 3rem rgba(48,191,151,.025);
-    pointer-events:none;
-}
-.himno-hero__inner { position:relative; z-index:1; }
-.himno-hero__content { max-width: min(100%, 850px); }
-.himno-hero__eyebrow { letter-spacing:.12em; color:var(--color-accent-text); }
-.himno-hero__eyebrow-mark {
-    display:inline-grid;place-items:center;width:2.15rem;height:2.15rem;
-    border-radius:7px;background:var(--color-primary);color:#fff;
-    font:800 .68rem var(--font-display);letter-spacing:.04em;
-    box-shadow:0 5px 12px rgba(48,52,140,.18);
-}
-.himno-hero__title {
-    max-width:13ch;
-    font-size:clamp(2.75rem,1.4rem + 5.2vw,5.25rem);
-    letter-spacing:-.065em;
-    line-height:.99;
-    margin-bottom:clamp(1.15rem,2.2vw,1.7rem);
-}
-.himno-hero__title-accent {
-    background:linear-gradient(105deg,#30348c 4%,#2d6c9c 54%,#239c7c 100%);
-}
-.himno-hero__lead { max-width:54ch;line-height:1.75;font-size:clamp(1.05rem,1rem + .45vw,1.2rem); }
-.himno-hero__credit {
-    position:relative;
-    align-items:center;
-    gap:.25rem .65rem;
-    padding:.95rem 1.15rem .95rem 1rem;
-    margin-top:.25rem;
-    background:#fff;
-    border:1px solid rgba(48,52,140,.11);
-    border-left:4px solid var(--color-secondary);
-    border-radius:0 10px 10px 0;
-    box-shadow:0 8px 24px rgba(15,18,38,.045);
-}
-.himno-hero__credit span {font-size:.83rem;color:var(--color-muted)}
-.himno-hero__credit strong {color:var(--color-primary);font-size:.98rem;font-weight:800}
-@media(min-width:900px){
-    .himno-hero__inner{padding-top:clamp(1.5rem,3vw,2.5rem)}
-    .himno-hero__content{padding-block:clamp(1.25rem,3vw,2.5rem)}
-}
-
-/* Player: apariencia de equipo de audio, no tarjeta genérica. */
-.himno-player {
-    padding-block:clamp(1.5rem,3vw,2.5rem) clamp(3.5rem,6vw,5.5rem);
-    margin:0;
-    background:linear-gradient(180deg,#fbfcff 0%,#f4f6fb 100%);
-}
-.himno-player > .container {max-width:1240px}
-.himno-player__card {
-    position:relative;
-    grid-template-columns:minmax(310px,.92fr) minmax(0,1.08fr);
-    gap:clamp(2rem,4.5vw,4.25rem);
-    padding:clamp(1.5rem,3.5vw,3.25rem);
-    border:1px solid rgba(255,255,255,.14);
-    border-radius:18px;
-    background:
-        radial-gradient(ellipse 28rem 24rem at 12% 45%,rgba(48,191,151,.16),transparent 72%),
-        radial-gradient(ellipse 36rem 28rem at 100% 100%,rgba(48,52,140,.34),transparent 72%),
-        linear-gradient(145deg,#20264d 0%,#11152f 52%,#191d3c 100%);
-    box-shadow:0 28px 70px rgba(25,32,76,.2),0 4px 12px rgba(15,18,38,.08),inset 0 1px rgba(255,255,255,.12);
-}
-.himno-player__card::before {
-    opacity:.55;background-size:28px 28px;
-    mask-image:radial-gradient(ellipse at 35% 45%,#000 0%,transparent 72%);
-}
-.himno-player__card::after {
-    content:"UTU · AUDIO ARCHIVE";
-    position:absolute;right:clamp(1.25rem,3vw,2rem);top:1.15rem;
-    color:rgba(255,255,255,.28);font:600 .58rem var(--font-sans);
-    letter-spacing:.2em;pointer-events:none;
-}
-.himno-player__art--cassette {
-    position:relative;z-index:1;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    width:100%;max-width:490px;aspect-ratio:auto;
-    margin:0 auto;padding:clamp(.5rem,1.4vw,1.25rem);
-}
-.himno-player__art-glow {
-    inset:12% 3% 18%;border-radius:50%;
-    background:radial-gradient(ellipse,rgba(48,191,151,.28),rgba(48,52,140,.18) 48%,transparent 74%);
-    filter:blur(24px);opacity:.85;
-}
-.utu-cassette {
-    position:relative;z-index:1;
-    width:100%;aspect-ratio:1.48/1;
-    padding:7.2% 7.6% 5%;
-    overflow:hidden;border-radius:14px 14px 20px 20px;
-    color:#20243d;
-    background:
-        linear-gradient(135deg,rgba(255,255,255,.82),transparent 34%),
-        linear-gradient(145deg,#f7f7e9 0%,#d8ddce 46%,#c4cbbd 100%);
-    border:1px solid rgba(255,255,255,.8);
-    box-shadow:inset 0 2px 4px rgba(255,255,255,.95),inset 0 -10px 18px rgba(33,39,54,.22),0 26px 44px rgba(0,0,0,.38),0 5px 10px rgba(0,0,0,.18);
-    transform:perspective(900px) rotateY(-5deg) rotateZ(-2deg);
-    transition:transform .55s var(--ease-out),filter .4s;
-}
-.utu-cassette::before {
-    content:"";position:absolute;inset:2.5% 2.5% 4%;
-    border:1px solid rgba(41,47,62,.27);border-radius:9px;
-    box-shadow:inset 0 0 0 2px rgba(255,255,255,.2);pointer-events:none;
-}
-.utu-cassette::after {
-    content:"";position:absolute;inset:0;
-    background:linear-gradient(115deg,rgba(255,255,255,.24),transparent 30% 70%,rgba(35,42,58,.07));
-    pointer-events:none;
-}
-.utu-cassette__screw {
-    position:absolute;z-index:4;width:3.15%;aspect-ratio:1;border-radius:50%;
-    background:radial-gradient(circle at 32% 28%,#92998d 0 10%,#454b4a 34%,#22283b 72%);
-    border:1px solid rgba(255,255,255,.45);
-    box-shadow:inset 0 1px 2px #fff8,0 1px 2px #3338;
-}
-.utu-cassette__screw::after {
-    content:"";position:absolute;left:22%;right:22%;top:48%;height:1px;
-    background:rgba(235,239,222,.7);transform:rotate(-35deg);
-}
-.utu-cassette__screw--one{top:6%;left:5%}
-.utu-cassette__screw--two{top:6%;right:5%}
-.utu-cassette__screw--three{bottom:7%;left:5%}
-.utu-cassette__screw--four{bottom:7%;right:5%}
-.utu-cassette__label {
-    position:relative;height:76%;overflow:hidden;border-radius:5px;
-    background:linear-gradient(180deg,#fff 0 52%,#30348c 52% 100%);
-    border:1px solid rgba(48,52,140,.25);
-    box-shadow:0 4px 10px rgba(25,31,55,.22),inset 0 1px #fff;
-}
-.utu-cassette__label::before {
-    content:"";position:absolute;left:0;right:0;top:0;height:5px;
-    background:linear-gradient(90deg,#30bf97 0 25%,#30348c 25% 100%);
-}
-.utu-cassette__label-top {
-    position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;
-    gap:.5rem;padding:3.3% 4% 0;
-}
-.utu-cassette__brand {
-    color:#30348c;font:800 clamp(5px,.7vw,9px)/1.25 var(--font-sans);
-    letter-spacing:.08em;
-}
-.utu-cassette__edition {
-    color:#69708a;font:700 clamp(4px,.55vw,7px) var(--font-sans);
-    letter-spacing:.08em;white-space:nowrap;
-}
-.utu-cassette__wordmark {
-    display:block;position:relative;z-index:1;text-align:center;
-    margin-top:1.4%;color:#20243d;
-    font:800 clamp(22px,3.2vw,39px)/1.02 var(--font-display);
-    letter-spacing:-.055em;
-}
-.utu-cassette__wordmark b {
-    color:#fff;background:var(--color-primary);
-    padding:.02em .16em;border-radius:3px;
-}
-.utu-cassette__subtitle {
-    display:block;position:relative;z-index:1;text-align:center;
-    color:#66708a;font:700 clamp(5px,.62vw,8px) var(--font-sans);
-    letter-spacing:.19em;margin-top:.8%;
-}
-.utu-cassette__window {
-    position:absolute;left:15%;right:15%;top:35%;height:43%;
-    display:flex;align-items:center;justify-content:space-around;
-    padding-inline:5%;
-    border:6px solid #c5cbbd;border-radius:4px;
-    background:linear-gradient(180deg,#14182a,#42475a 48%,#15192a);
-    box-shadow:inset 0 0 14px #000,0 2px 3px #fff9,0 0 0 1px #727a70;
-}
-.utu-cassette__reel {
-    position:relative;width:27%;aspect-ratio:1;border-radius:50%;
-    border:5px solid #cbd1c0;
-    background:repeating-conic-gradient(#30348c 0 10deg,#e1e4d6 11deg 16deg,#48506d 17deg 30deg);
-    box-shadow:0 0 0 3px #252941,inset 0 0 0 5px #9ba28e,0 1px 4px #000;
-}
-.utu-cassette__reel::before {
-    content:"";position:absolute;inset:25%;border-radius:50%;
-    background:radial-gradient(circle at 35% 30%,#fff,#d9dfd0 70%);
-    border:4px solid #30348c;box-shadow:inset 0 0 0 3px #87927f;
-}
-.utu-cassette__reel i {
-    position:absolute;z-index:2;width:13%;height:13%;left:43.5%;top:43.5%;
-    border-radius:50%;background:#20243d;border:1px solid #fff8;
-}
-.utu-cassette__tape-gap {
-    height:100%;width:22%;
-    background:linear-gradient(90deg,#161a2b,#b1b79f 50%,#161a2b);
-    opacity:.72;box-shadow:0 0 8px #0008;
-}
-.utu-cassette__label-foot {
-    position:absolute;bottom:3%;left:4%;right:4%;
-    display:flex;justify-content:space-between;align-items:center;gap:.3rem;
-    color:#fff;font:700 clamp(4px,.57vw,7px) var(--font-sans);letter-spacing:.1em;
-}
-.utu-cassette__lower {
-    position:relative;height:15%;width:76%;margin:2.4% auto 0;
-    display:flex;align-items:center;justify-content:space-between;padding:0 3%;
-    border:2px solid #8b9383;border-radius:2px;
-    background:linear-gradient(180deg,#a9b19e,#e4e8d8 42%,#a2aa96);
-    box-shadow:inset 0 2px 5px #fff9,0 1px 2px #30384466;
+    height: 11%;
+    padding: 0 5%;
+    border: 1px solid #596475;
+    border-radius: 3px 3px 8px 8px;
+    background: linear-gradient(180deg, #aeb8c0, #596574);
+    box-shadow: inset 0 1px 2px rgba(255,255,255,.8);
 }
 .utu-cassette__hub {
-    display:block;width:12%;aspect-ratio:1;border-radius:50%;
-    border:3px solid #626a62;
-    background:radial-gradient(circle,#252941 0 23%,#d4dac9 26% 42%,#4d5660 45% 60%,#aeb7a5 62%);
+    width: 8%;
+    aspect-ratio: 1;
+    border: 2px solid #566271;
+    border-radius: 50%;
+    background: radial-gradient(circle, #1a2233 0 25%, #cbd0c8 29% 48%, #626e7d 53%);
 }
-.utu-cassette__tape-slot {
-    display:block;width:48%;height:48%;border:2px solid #737c70;
-    background:linear-gradient(180deg,#343b4a,#171d2d);
-    box-shadow:inset 0 0 0 2px #aab39e;
-}
+.utu-cassette__tape-slot { width: 47%; height: 34%; border: 1px solid #4d5968; border-radius: 2px; background: linear-gradient(90deg, #263244, #111827, #263244); }
 .utu-cassette__signature {
-    position:absolute;bottom:1.15%;left:0;right:0;text-align:center;
-    color:#303b67;font:800 clamp(4px,.55vw,7px) var(--font-sans);
-    letter-spacing:.17em;
+    position: absolute;
+    right: 7%;
+    bottom: 7%;
+    color: rgba(30,43,67,.58);
+    font-size: clamp(.28rem, .5vw, .45rem);
+    font-weight: 900;
+    letter-spacing: .18em;
 }
+.himno-player.is-playing .utu-cassette__reel { animation: utuReelSpin 2.4s linear infinite; }
+.himno-player.is-playing .utu-cassette__reel--right { animation-duration: 2.05s; }
+@keyframes utuReelSpin { to { transform: rotate(360deg); } }
 .himno-player__art-caption {
-    display:flex;align-items:center;gap:.7rem;margin:1.65rem 0 0;
-    color:rgba(255,255,255,.45);font:600 .6rem var(--font-sans);
-    letter-spacing:.2em;text-align:center;
+    position: absolute;
+    left: 50%;
+    bottom: -1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .8rem;
+    width: 100%;
+    color: rgba(223,232,245,.58);
+    font-size: .56rem;
+    font-weight: 800;
+    letter-spacing: .2em;
+    white-space: nowrap;
+    transform: translateX(-50%);
 }
-.himno-player__art-caption span {
-    display:block;width:1.25rem;height:1px;background:rgba(126,224,194,.55);
-}
-.himno-player.is-playing .utu-cassette {
-    transform:perspective(900px) rotateY(0) rotateZ(0) translateY(-5px);
-    filter:drop-shadow(0 12px 12px rgba(48,191,151,.12));
-}
-.himno-player.is-playing .utu-cassette__reel {
-    animation:utuReelSpin 2.3s linear infinite;
-}
-.himno-player.is-playing .utu-cassette__reel--right {animation-duration:2.05s}
-@keyframes utuReelSpin {to{transform:rotate(360deg)}}
+.himno-player__art-caption span { width: 1.6rem; height: 1px; background: rgba(139,227,199,.5); }
 
-/* Player controls: jerarquía y volumen de equipo real. */
-.himno-player__main {gap:clamp(1rem,2vw,1.35rem)}
-.himno-player__head {gap:.6rem}
-.himno-player__eyebrow {color:#9ca8c9;letter-spacing:.16em;font-size:.68rem}
-.himno-player__title {max-width:22ch;font-size:clamp(1.45rem,1.1rem + 1.6vw,2.15rem);line-height:1.08;letter-spacing:-.045em}
-.himno-player__meta {color:#aeb5cb;line-height:1.6}
-.himno-player__meta strong {color:#fff}
-.himno-player__wave-wrap {gap:.55rem}
-.himno-player__wave {height:clamp(54px,6vw,70px);padding:.35rem 0}
-.himno-player__bar {border-radius:3px;opacity:.9}
-.himno-player__times {color:#b2bad0;font-size:.72rem}
-.himno-player__controls {align-items:center;padding-top:.35rem}
-.himno-player__controls-main {gap:clamp(.75rem,2vw,1.2rem)}
-.himno-player__btn {min-height:42px;border-radius:8px;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.13)}
-.himno-player__btn:hover {background:rgba(255,255,255,.13);border-color:rgba(126,224,194,.42)}
-.himno-player__btn--skip {width:42px;height:42px}
-.himno-player__play {width:62px;height:62px;background:linear-gradient(145deg,#58d6b1,#23a780);box-shadow:0 10px 28px rgba(48,191,151,.35),inset 0 1px #fff8}
-.himno-player__play:hover {transform:translateY(-3px) scale(1.04)}
-.himno-player__controls-side {gap:.55rem}
+/* Panel de reproducción y controles */
+.himno-player__main { display: flex; flex-direction: column; gap: clamp(1.1rem, 2vw, 1.6rem); min-width: 0; }
+.himno-player__head { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; }
+.himno-player__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    margin: 0;
+    color: #9da9c4;
+    font-size: .64rem;
+    font-weight: 800;
+    letter-spacing: .17em;
+}
+.himno-player__live { display: inline-flex; align-items: center; gap: 2px; height: 14px; }
+.himno-player__live span { width: 2px; height: 5px; border-radius: 2px; background: #6ed9b7; opacity: .8; }
+.himno-player__live span:nth-child(2) { height: 10px; }
+.himno-player__live span:nth-child(3) { height: 7px; }
+.himno-player__live span:nth-child(4) { height: 12px; }
+.himno-player.is-playing .himno-player__live span { animation: himnoLive .85s ease-in-out infinite alternate; }
+.himno-player.is-playing .himno-player__live span:nth-child(2) { animation-delay: .16s; }
+.himno-player.is-playing .himno-player__live span:nth-child(3) { animation-delay: .32s; }
+.himno-player.is-playing .himno-player__live span:nth-child(4) { animation-delay: .48s; }
+@keyframes himnoLive { to { transform: scaleY(.35); opacity: .45; } }
+.himno-player__title {
+    max-width: 18ch;
+    margin: 0;
+    color: #fff;
+    font: 800 clamp(1.65rem, 1.2rem + 1.5vw, 2.45rem)/1.08 var(--font-display, "Manrope", sans-serif);
+    letter-spacing: -.055em;
+    text-wrap: balance;
+}
+.himno-player__meta { margin: 0; color: #aab3c8; font-size: .88rem; line-height: 1.6; }
+.himno-player__meta strong { color: #fff; font-weight: 700; }
+.himno-player__wave-wrap { display: grid; gap: .6rem; }
+.himno-player__wave {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 66px;
+    padding: .35rem 0;
+    cursor: pointer;
+    touch-action: pan-y;
+    outline: none;
+}
+.himno-player__wave:focus-visible { outline: 2px solid #8be3c7; outline-offset: 6px; border-radius: 5px; }
+.himno-player__wave-bars { display: flex; align-items: center; justify-content: space-between; gap: 3px; width: 100%; height: 100%; }
+.himno-player__bar { flex: 1 1 0; min-width: 2px; height: 22%; border-radius: 3px; background: rgba(173,190,213,.38); transition: background .18s ease; }
+.himno-player__bar.is-active { background: linear-gradient(180deg, #9af0d2, #30bf97); }
+.himno-player__times { display: flex; gap: .35rem; color: #aab4ca; font-size: .72rem; font-variant-numeric: tabular-nums; }
+.himno-player__times-sep { opacity: .45; }
+.himno-player__controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.himno-player__controls-main,
+.himno-player__controls-side { display: flex; align-items: center; gap: clamp(.5rem, 1.3vw, .9rem); }
+.himno-player__btn,
+.himno-player__play {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    color: #f7fbff;
+    border: 1px solid rgba(255,255,255,.14);
+    background: rgba(255,255,255,.07);
+    transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.himno-player__btn { min-width: 43px; min-height: 43px; padding: .55rem .75rem; border-radius: 9px; }
+.himno-player__btn:hover { background: rgba(255,255,255,.14); border-color: rgba(139,227,199,.5); transform: translateY(-2px); }
+.himno-player__btn:focus-visible,
+.himno-player__play:focus-visible { outline: 2px solid #8be3c7; outline-offset: 4px; }
+.himno-player__btn svg { width: 19px; height: 19px; }
+.himno-player__btn--skip { width: 43px; height: 43px; padding: .6rem; border-radius: 50%; color: #dbe4f2; }
+.himno-player__btn--speed { min-width: 54px; color: #c8f5e6; font-size: .78rem; font-weight: 800; }
+.himno-player__btn--download { gap: .45rem; text-decoration: none; color: #dce7f5; font-size: .72rem; font-weight: 800; }
+.himno-player__btn-label { letter-spacing: .04em; }
+.himno-player__play {
+    width: 68px;
+    height: 68px;
+    border: 0;
+    border-radius: 50%;
+    color: #102b32;
+    background: linear-gradient(145deg, #a2f0d6, #30bf97 78%);
+    box-shadow: 0 12px 30px rgba(48,191,151,.25), inset 0 1px 0 rgba(255,255,255,.8);
+}
+.himno-player__play:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 17px 35px rgba(48,191,151,.34), inset 0 1px 0 rgba(255,255,255,.8); }
+.himno-player__play-icon { width: 25px; height: 25px; }
+.himno-player__play-icon--pause { display: none; }
+.himno-player.is-playing .himno-player__play-icon--play { display: none; }
+.himno-player.is-playing .himno-player__play-icon--pause { display: block; }
 .himno-player__volume {
-    display:grid;grid-template-columns:auto minmax(60px,1fr) auto;
-    align-items:center;gap:.75rem;
-    padding:.8rem .95rem;border:1px solid rgba(255,255,255,.1);
-    border-radius:9px;background:rgba(255,255,255,.045);
-    color:#c1c8da;font-size:.76rem;
+    display: grid;
+    grid-template-columns: auto auto minmax(80px, 1fr) auto;
+    align-items: center;
+    gap: .75rem;
+    padding: .85rem 1rem;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 10px;
+    background: rgba(255,255,255,.045);
+    color: #dce4f2;
 }
-.himno-player__volume-icon {width:18px;height:18px;color:#7ee0c2}
-.himno-player__volume label {white-space:nowrap;font-weight:600}
-.himno-player__volume input {
-    width:100%;min-width:0;accent-color:#30bf97;cursor:pointer;
-}
-.himno-player__volume output {
-    min-width:3ch;text-align:right;color:#fff;font-weight:700;
-    font-variant-numeric:tabular-nums;
-}
-.himno-player__now {
-    min-height:88px;padding:1rem 1.1rem;
-    border:1px solid rgba(126,224,194,.17);
-    background:linear-gradient(105deg,rgba(48,191,151,.12),rgba(255,255,255,.035));
-}
-.himno-player__now-label {color:#7ee0c2}
-.himno-player__now-line {font-size:clamp(1.05rem,.95rem + .6vw,1.35rem);line-height:1.4}
-.himno-player__hint {color:rgba(255,255,255,.48)}
-.himno-player__notice {padding:.8rem 1rem;border-radius:8px;background:rgba(255,255,255,.06)}
-.himno-player.is-playing .himno-player__live span {background:#7ee0c2}
-.himno-player__play:focus-visible,.himno-player__btn:focus-visible,.himno-player__wave:focus-visible {
-    outline:2px solid #7ee0c2;outline-offset:4px;
-}
+.himno-player__volume-icon { width: 18px; height: 18px; color: #83dfc2; }
+.himno-player__volume label { color: #aeb8cd; font-size: .74rem; font-weight: 700; }
+.himno-player__volume input { width: 100%; accent-color: #54d4ac; cursor: pointer; }
+.himno-player__volume output { min-width: 3ch; color: #fff; text-align: right; font-size: .72rem; font-variant-numeric: tabular-nums; }
+.himno-player__now { padding: .15rem 0 0; }
+.himno-player__now-label { display: block; margin-bottom: .55rem; color: #75dabb; font-size: .65rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.himno-player__now-line { margin: 0; color: #fff; font: 700 clamp(1.05rem, .95rem + .6vw, 1.4rem)/1.42 var(--font-display, "Manrope", sans-serif); letter-spacing: -.025em; text-wrap: pretty; }
+.himno-player__now-line.is-idle { color: #aeb8cd; font-size: 1rem; font-weight: 500; }
+.himno-player__hint { display: none; margin: -.35rem 0 0; color: rgba(220,230,245,.48); font-size: .68rem; }
+.himno-player__hint kbd { padding: .15rem .35rem; border: 1px solid rgba(255,255,255,.18); border-radius: 4px; font: inherit; }
+@media (hover: hover) and (pointer: fine) { .himno-player__hint { display: block; } }
+.himno-player__notice { padding: .8rem 1rem; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; background: rgba(255,255,255,.06); color: #d5deed; font-size: .82rem; line-height: 1.55; }
+.himno-player__notice[hidden] { display: none; }
+.himno.is-unavailable .himno-player__play,
+.himno.is-unavailable .himno-player__btn { opacity: .45; cursor: not-allowed; }
+.himno.is-unavailable .himno-player__wave { opacity: .42; cursor: not-allowed; }
 
-/* Datos: franja de metadatos más limpia y editorial. */
+/* Datos: una línea editorial, sin mosaico de tarjetas */
 .himno-facts {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    border:1px solid rgba(48,52,140,.1);border-radius:12px;
-    background:#fff;box-shadow:0 8px 28px rgba(15,18,38,.045);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: clamp(2rem, 4vw, 3.2rem) 0 0;
+    padding: 1.35rem 0 0;
+    border-top: 1px solid #dce1e9;
+    list-style: none;
 }
-.himno-facts__item {padding:1.15rem clamp(.9rem,2vw,1.4rem);border-color:#e9ebf2}
-.himno-facts__label {color:var(--color-accent-text);letter-spacing:.12em}
-.himno-facts__value {line-height:1.45}
-@media(min-width:768px){
-    .himno-facts {grid-template-columns:repeat(4,minmax(0,1fr))}
-}
+.himno-facts__item { display: flex; flex-direction: column; gap: .38rem; min-width: 0; padding: .25rem 1.1rem; border-left: 1px solid #dce1e9; }
+.himno-facts__item:first-child { padding-left: 0; border-left: 0; }
+.himno-facts__label { color: #788198; font-size: .63rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+.himno-facts__value { color: #202944; font-size: .86rem; font-weight: 700; line-height: 1.5; }
 
-/* Letra: tratamiento de lectura de documento institucional. */
+/* LETRA — espacio de lectura, no tarjetas anidadas */
 .himno-lyrics {
-    position:relative;overflow:hidden;
-    padding-block:clamp(4rem,7vw,6.5rem);
+    position: relative;
+    padding: clamp(4.5rem, 8vw, 7.5rem) 0 clamp(5rem, 9vw, 8rem);
     background:
-        radial-gradient(ellipse 40rem 25rem at 100% 0%,rgba(48,191,151,.07),transparent 72%),
-        linear-gradient(180deg,#f5f7fb 0%,#fff 100%);
+        radial-gradient(ellipse at 90% 8%, rgba(48,191,151,.075), transparent 28%),
+        #f5f6f8;
 }
-.himno-lyrics::before {
-    content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
-    background:linear-gradient(180deg,var(--color-primary),var(--color-secondary));
-}
-.himno-lyrics > .container {position:relative;z-index:1;max-width:1100px}
-.himno-lyrics__head {max-width:760px;margin-inline:auto}
-.himno-lyrics__eyebrow {color:var(--color-accent-text);letter-spacing:.15em}
-.himno-lyrics__title {color:var(--color-ink);letter-spacing:-.05em}
+.himno-lyrics > .container { position: relative; z-index: 1; max-width: 1120px; }
+.himno-lyrics__head { max-width: 720px; margin: 0 auto 2rem; text-align: center; }
+.himno-lyrics__eyebrow { margin: 0 0 .8rem; color: #288b78; font-size: .68rem; font-weight: 900; letter-spacing: .19em; text-transform: uppercase; }
+.himno-lyrics__title { margin: 0; color: #141b33; font: 800 clamp(2.3rem, 1.5rem + 3vw, 4rem)/1.02 var(--font-display, "Manrope", sans-serif); letter-spacing: -.065em; text-wrap: balance; }
+.himno-lyrics__intro { max-width: 54ch; margin: 1rem auto 0; color: #6e778d; font-size: .96rem; line-height: 1.7; }
 .himno-tabs {
-    width:min(100%,420px);padding:.35rem;gap:.35rem;
-    background:#fff;border:1px solid #e4e7f0;border-radius:9px;
-    box-shadow:0 5px 18px rgba(15,18,38,.045);
+    display: flex;
+    justify-content: center;
+    width: fit-content;
+    gap: .35rem;
+    margin: 2rem auto 2.3rem;
+    padding: .35rem;
+    border: 1px solid #dce1e9;
+    border-radius: 999px;
+    background: #e9ecf1;
 }
 .himno-tabs [role="tab"] {
-    flex:1;min-height:46px;border-radius:6px;
-    font-size:.9rem;font-weight:700;letter-spacing:-.01em;
+    min-height: 44px;
+    padding: .7rem 1.35rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #6d768b;
+    font: 700 .82rem/1 var(--font-body, "Inter", sans-serif);
+    cursor: pointer;
+    transition: color .2s ease, background .2s ease, box-shadow .2s ease;
 }
-.himno-tabs [role="tab"][aria-selected="true"] {
-    background:var(--color-primary);box-shadow:0 4px 10px rgba(48,52,140,.18);
-}
+.himno-tabs [role="tab"]:hover:not([aria-selected="true"]) { color: #252f4d; }
+.himno-tabs [role="tab"][aria-selected="true"] { color: #fff; background: #20294a; box-shadow: 0 4px 12px rgba(22,32,62,.16); }
+.himno-tabs [role="tab"]:focus-visible { outline: 2px solid #30a987; outline-offset: 3px; }
 .himno-static {
-    gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr));
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.4rem, 3vw, 2.5rem);
+    padding-top: 1.6rem;
+    border-top: 1px solid #dce1e9;
 }
-.himno-stanza {
-    position:relative;gap:.9rem;padding:clamp(1.25rem,2vw,1.7rem);
-    background:#fff;border:1px solid #e6e9f1;border-radius:11px;
-    box-shadow:0 8px 24px rgba(15,18,38,.035);
-}
-.himno-stanza::before {
-    content:"";position:absolute;top:0;left:1.25rem;right:1.25rem;height:3px;
-    background:linear-gradient(90deg,var(--color-primary),var(--color-secondary));
-    border-radius:0 0 3px 3px;
-}
-.himno-stanza__title {color:var(--color-primary);letter-spacing:.12em}
-.himno-stanza__lines {gap:.42rem}
-.himno-stanza__line {font-size:.96rem;line-height:1.68;color:#34394d}
+.himno-stanza { min-width: 0; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.himno-stanza__title { margin: 0 0 1.1rem; color: #30348c; font-size: .69rem; font-weight: 900; letter-spacing: .15em; text-transform: uppercase; }
+.himno-stanza__lines { display: flex; flex-direction: column; gap: .55rem; }
+.himno-stanza__line { margin: 0; color: #3e465c; font-size: .9rem; line-height: 1.68; text-wrap: pretty; }
 .himno-karaoke {
-    max-height:540px;padding:.5rem clamp(.2rem,1vw,.8rem) .5rem 0;
-    scroll-padding-block:42%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .8rem;
+    max-height: min(68vh, 680px);
+    min-height: 360px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 3.5rem clamp(1rem, 4vw, 3rem);
+    border: 1px solid #dce2eb;
+    border-radius: 18px;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(48,191,151,.1), transparent 45%),
+        linear-gradient(180deg, #fff, #f8f9fb);
+    box-shadow: 0 18px 45px -35px rgba(21,32,62,.32);
+    scrollbar-width: thin;
+    scrollbar-color: #a8b4c8 transparent;
+    scroll-behavior: smooth;
 }
+.himno-karaoke::-webkit-scrollbar { width: 5px; }
+.himno-karaoke::-webkit-scrollbar-thumb { border-radius: 8px; background: #a8b4c8; }
 .himno-karaoke__line {
-    padding:.72rem 1rem;margin-bottom:.4rem;
-    border-left:3px solid transparent;border-radius:0 7px 7px 0;
-    font-size:clamp(1rem,.96rem + .22vw,1.13rem);
-    line-height:1.65;
+    width: 100%;
+    max-width: 760px;
+    margin: 0;
+    padding: .25rem .5rem;
+    color: #a1a8b7;
+    font: 700 clamp(1rem, .8rem + .65vw, 1.35rem)/1.5 var(--font-display, "Manrope", sans-serif);
+    letter-spacing: -.025em;
+    text-align: center;
+    text-wrap: balance;
+    opacity: .64;
+    transform: scale(.985);
+    transition: color .35s ease, opacity .35s ease, transform .35s ease, text-shadow .35s ease;
+    scroll-margin-block: 40vh;
 }
+.himno-karaoke__line.is-past { color: #69748a; opacity: .76; }
 .himno-karaoke__line.is-active {
-    color:var(--color-primary);border-left-color:var(--color-secondary);
-    background:linear-gradient(90deg,rgba(48,191,151,.13),rgba(48,191,151,.025));
-    font-weight:750;
+    color: #20294a;
+    opacity: 1;
+    transform: scale(1.035);
+    text-shadow: 0 7px 24px rgba(48,52,140,.12);
 }
-.himno-karaoke__line.is-past {color:#777e94}
+.himno-karaoke__line.is-active::after { content: ""; display: block; width: 2.2rem; height: 2px; margin: .55rem auto 0; border-radius: 2px; background: linear-gradient(90deg, #30348c, #30bf97); }
+[hidden] { display: none !important; }
 
-/* Ajustes tablet y móvil: cassette siempre visible, sin overflow. */
-@media(max-width:899px){
-    .himno-player__card {grid-template-columns:minmax(0,1fr);gap:1.5rem}
-    .himno-player__art--cassette {max-width:min(100%,510px);padding:.25rem 1rem .5rem}
-    .himno-player__main {width:100%}
-    .himno-player__title {max-width:30ch}
+/* Entrada y estados */
+.himno .reveal { transition-duration: .8s; }
+.himno-player__card,
+.himno-static,
+.himno-karaoke { contain: layout paint; }
+@media (max-width: 1020px) {
+    .himno-player__card { grid-template-columns: minmax(0, 1fr); gap: 3.2rem; padding: clamp(2rem, 5vw, 3.2rem); }
+    .himno-player__art { max-width: 590px; }
+    .himno-player__main { width: min(100%, 720px); margin-inline: auto; }
 }
-@media(max-width:767px){
-    .himno-hero::after {right:-5rem;top:7rem;width:12rem;opacity:.55}
-    .himno-hero__inner {padding-top:1rem}
-    .himno-hero__title {font-size:clamp(2.5rem,10vw,4rem);max-width:12ch}
-    .himno-hero__credit {display:flex;align-items:flex-start;flex-direction:column;gap:.15rem}
-    .himno-player__card {padding:1.1rem;border-radius:13px}
-    .himno-player__art--cassette {padding:.1rem .1rem .35rem}
-    .utu-cassette {transform:perspective(900px) rotateY(0) rotateZ(-1deg);border-radius:9px 9px 14px 14px}
-    .himno-player__art-caption {margin-top:1rem;font-size:.52rem}
-    .himno-player__controls {flex-direction:row;align-items:center}
-    .himno-player__controls-main {gap:.65rem}
-    .himno-player__controls-side {gap:.4rem}
-    .himno-player__play {width:56px;height:56px}
-    .himno-player__btn--skip {width:38px;height:38px}
-    .himno-player__btn--download {padding:.45rem .6rem}
-    .himno-player__volume {grid-template-columns:auto auto minmax(55px,1fr) auto;gap:.5rem;padding:.7rem}
-    .himno-player__volume label {font-size:.72rem}
-    .himno-player__volume-icon {width:16px;height:16px}
-    .himno-facts {grid-template-columns:repeat(2,minmax(0,1fr))}
-    .himno-static {grid-template-columns:1fr;gap:.85rem}
-    .himno-stanza {padding:1.2rem}
-    .himno-lyrics {padding-block:3.5rem}
+@media (max-width: 767px) {
+    .himno-hero { padding-top: calc(var(--header-h, 4.5rem) + .8rem); padding-bottom: 5rem; }
+    .himno-hero__breadcrumbs { margin-bottom: 3.3rem; }
+    .himno-hero__eyebrow { gap: .5rem; font-size: .58rem; letter-spacing: .11em; }
+    .himno-hero__eyebrow-mark { width: 1.75rem; height: 1.75rem; }
+    .himno-hero__title { max-width: 9ch; font-size: clamp(3.7rem, 15vw, 5.5rem); }
+    .himno-hero__lead { max-width: 42ch; font-size: 1rem; }
+    .himno-hero__credit { flex-direction: column; align-items: flex-start; gap: .2rem; }
+    .himno-player { margin-top: -1.5rem; padding-bottom: 4.5rem; }
+    .himno-player__card { gap: 3rem; padding: 1.4rem 1.15rem 1.5rem; border-radius: 18px; }
+    .himno-player__art { max-width: 530px; aspect-ratio: 1.18 / 1; }
+    .utu-cassette { transform: perspective(1200px) rotateX(var(--cassette-tilt-x)) rotateY(0deg) translateY(var(--cassette-lift)) rotateZ(-1deg); }
+    .himno-player__art-caption { bottom: -1.8rem; font-size: .48rem; letter-spacing: .14em; }
+    .himno-player__title { font-size: clamp(1.6rem, 7vw, 2.2rem); }
+    .himno-player__controls { flex-wrap: wrap; justify-content: space-between; }
+    .himno-player__controls-main { gap: .65rem; }
+    .himno-player__controls-side { gap: .4rem; }
+    .himno-player__play { width: 60px; height: 60px; }
+    .himno-player__btn--skip { width: 39px; height: 39px; min-width: 39px; min-height: 39px; }
+    .himno-player__btn--download { min-width: 42px; }
+    .himno-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.2rem; }
+    .himno-facts__item:nth-child(3) { padding-left: 0; border-left: 0; }
+    .himno-static { grid-template-columns: 1fr; gap: 2rem; }
+    .himno-stanza__lines { gap: .4rem; }
+    .himno-karaoke { min-height: 340px; max-height: 65vh; padding: 2.5rem .8rem; border-radius: 13px; }
+    .himno-karaoke__line { font-size: 1.02rem; }
 }
-@media(max-width:390px){
-    .himno-player__controls {gap:.5rem}
-    .himno-player__controls-main {gap:.4rem}
-    .himno-player__btn--speed {min-width:46px;padding:.4rem}
-    .himno-player__btn--download {font-size:.7rem}
-    .himno-player__volume {grid-template-columns:auto minmax(0,1fr) auto}
-    .himno-player__volume label {display:none}
+@media (max-width: 420px) {
+    .himno-player__card { padding-inline: .9rem; }
+    .himno-player__controls { align-items: center; }
+    .himno-player__controls-main { gap: .35rem; }
+    .himno-player__controls-side { gap: .3rem; }
+    .himno-player__btn--speed { min-width: 46px; padding-inline: .45rem; }
+    .himno-player__btn--download { padding-inline: .5rem; }
+    .himno-player__volume { grid-template-columns: auto minmax(0, 1fr) auto; gap: .55rem; }
+    .himno-player__volume label { display: none; }
+    .himno-facts__item { padding-inline: .75rem; }
+    .himno-facts__value { font-size: .78rem; }
+    .himno-tabs { width: 100%; }
+    .himno-tabs [role="tab"] { flex: 1; padding-inline: .6rem; }
 }
-@media(prefers-reduced-motion:reduce){
-    .utu-cassette,.utu-cassette__reel,.himno-player__art-glow {animation:none!important;transition:none!important}
-}
-
-
-/* Volumen con icono, etiqueta, rango y lectura porcentual. */
-.himno-player__volume {
-    grid-template-columns:auto auto minmax(60px,1fr) auto;
-}
-@media(max-width:390px){
-    .himno-player__volume {grid-template-columns:auto minmax(0,1fr) auto}
+@media (prefers-reduced-motion: reduce) {
+    .himno *,
+    .himno *::before,
+    .himno *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    .utu-cassette { transform: none !important; }
 }
