@@ -2424,7 +2424,7 @@ ul.life__stats {
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
     transition: transform 760ms cubic-bezier(.22,.68,0,1);
-    contain: layout paint;
+    /* No usar contain: paint aquí: recorta las diapositivas desplazadas del track. */
 }
 .hero__slide, .hero__media, .hero__media img {
     backface-visibility: hidden;
