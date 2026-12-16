@@ -2471,3 +2471,41 @@ ul.life__stats {
  .section--intro,.section--route,.section--programs,.section--news,.section--events,.section--gallery{padding-block:3.75rem;}
  .program-card__body{padding:1rem;}
 }
+
+
+/* UTU · Portada refinada: jerarquía, galería bento y lectura */
+.section--intro .section-kicker,.section--route .section-kicker,.section--programs .section-kicker,
+.section--life .section-kicker,.section--community .section-kicker,.section--cta .section-kicker { display:none!important; }
+
+/* Imagen editorial con función narrativa: muestra y contextualiza el aprendizaje aplicado. */
+.intro__visual { align-self:stretch; display:flex; flex-direction:column; min-width:0; }
+.intro__media { flex:1 1 auto; min-height:clamp(300px,34vw,510px); overflow:hidden; border-radius:8px 8px 0 0; }
+.intro__media img { display:block; width:100%; height:100%; min-height:inherit; object-fit:cover; object-position:center; }
+.intro__caption { display:flex; flex-wrap:wrap; align-items:baseline; gap:.45rem .8rem; margin:0; padding:1rem 1.15rem; color:#30348C; background:#F1F3FA; border-radius:0 0 8px 8px; font-size:.9rem; line-height:1.55; }
+.intro__caption-label { font-weight:750; color:#20245E; white-space:nowrap; }
+.intro__facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75rem; margin-block:clamp(1.5rem,3vw,2.25rem); }
+.intro__fact { min-width:0; padding:.9rem 0; border-top:2px solid rgba(48,52,140,.16); }
+.intro__fact-value { display:block; font-size:clamp(1.15rem,1rem + .7vw,1.55rem); font-weight:800; line-height:1.15; }
+.intro__fact-label { display:block; margin-top:.35rem; font-size:.82rem; line-height:1.4; color:#62677D; }
+
+/* Bento editorial para el mosaico fotográfico Somos UTU. */
+.section--community .section__head { max-width:760px; margin-bottom:clamp(1.75rem,3.5vw,2.75rem); }
+.section--community .collage { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); grid-auto-rows:clamp(74px,8vw,112px); gap:clamp(.55rem,1.2vw,1rem); align-items:stretch; }
+.section--community .collage__cell { position:relative; min-width:0; min-height:0; grid-column:span 3; grid-row:span 2; overflow:hidden; border-radius:7px; background:#E9EBF4; }
+.section--community .collage__cell:nth-child(1) { grid-column:span 6; grid-row:span 4; }
+.section--community .collage__cell:nth-child(2),.section--community .collage__cell:nth-child(3),.section--community .collage__cell:nth-child(4),.section--community .collage__cell:nth-child(5) { grid-column:span 3; grid-row:span 2; }
+.section--community .collage__cell:nth-child(n+6) { grid-column:span 4; grid-row:span 2; }
+.section--community .collage__cell img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .65s cubic-bezier(.2,.75,.25,1); }
+@media(hover:hover) and (pointer:fine) { .section--community .collage__cell:hover img { transform:scale(1.035); } }
+@media(max-width:767px) {
+ .intro__facts { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.65rem; }
+ .intro__fact { padding-block:.75rem; }
+ .intro__fact-value { font-size:1.05rem; }
+ .intro__fact-label { font-size:.75rem; }
+ .intro__media { min-height:260px; }
+ .section--community .collage { grid-template-columns:repeat(6,minmax(0,1fr)); grid-auto-rows:clamp(68px,18vw,112px); gap:.55rem; }
+ .section--community .collage__cell { grid-column:span 3; grid-row:span 2; }
+ .section--community .collage__cell:nth-child(1) { grid-column:span 6; grid-row:span 3; }
+ .section--community .collage__cell:nth-child(n+2) { grid-column:span 3; grid-row:span 2; }
+}
+@media(prefers-reduced-motion:reduce) { .section--community .collage__cell img { transition:none; } }
