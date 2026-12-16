@@ -368,8 +368,8 @@
 .intro__facts {
     list-style: none;
     margin: var(--space-xl) 0 0;
-    padding: var(--space-md) 0 0;
-    border-top: 1px solid var(--color-border);
+    padding: 0;
+    border-top: 0;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-lg);
@@ -2482,7 +2482,6 @@ ul.life__stats {
 .intro__media { flex:1 1 auto; min-height:clamp(300px,34vw,510px); overflow:hidden; border-radius:8px 8px 0 0; }
 .intro__media img { display:block; width:100%; height:100%; min-height:inherit; object-fit:cover; object-position:center; }
 .intro__caption { display:flex; flex-wrap:wrap; align-items:baseline; gap:.45rem .8rem; margin:0; padding:1rem 1.15rem; color:#30348C; background:#F1F3FA; border-radius:0 0 8px 8px; font-size:.9rem; line-height:1.55; }
-.intro__caption-label { font-weight:750; color:#20245E; white-space:nowrap; }
 .intro__facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75rem; margin-block:clamp(1.5rem,3vw,2.25rem); }
 .intro__fact { min-width:0; padding:.9rem 0; border-top:2px solid rgba(48,52,140,.16); }
 .intro__fact-value { display:block; font-size:clamp(1.15rem,1rem + .7vw,1.55rem); font-weight:800; line-height:1.15; }
