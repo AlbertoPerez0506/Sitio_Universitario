@@ -20,7 +20,7 @@ export const SITE_CONTENT = {
                 eyebrow: 'Universidad Tecnológica del Usumacinta',
                 titulo: 'Formación que se vive.',
                 tituloAccent: 'Conocimiento que se aplica.',
-                lead: 'En la UTU la formación profesional combina el conocimiento académico con la práctica, los proyectos y las experiencias que te preparan para tu futuro profesional.'
+                lead: 'Aprende, crea y desarrolla experiencia para tu futuro profesional.'
             },
             {
                 id: 'hero-modelo',
@@ -32,7 +32,7 @@ export const SITE_CONTENT = {
                 eyebrow: 'Modelo académico 60 / 40',
                 titulo: '60% práctica.',
                 tituloAccent: '40% teoría.',
-                lead: 'Un esquema que favorece que los conocimientos se utilicen y comprueben mediante ejercicios, prácticas, proyectos y actividades del área profesional.'
+                lead: 'Aprende haciendo en laboratorios, proyectos y actividades de tu área.'
             },
             {
                 id: 'hero-vida',
@@ -44,7 +44,7 @@ export const SITE_CONTENT = {
                 eyebrow: 'Vida universitaria',
                 titulo: 'La experiencia',
                 tituloAccent: 'también se vive fuera del aula.',
-                lead: 'Actividades culturales, deportivas y paraescolares que complementan tu formación profesional.'
+                lead: 'Deporte, cultura y arte para desarrollar tu talento dentro y fuera del aula.'
             },
             {
                 id: 'hero-ruta',
@@ -56,7 +56,7 @@ export const SITE_CONTENT = {
                 eyebrow: 'Ruta académica',
                 titulo: 'De TSU a',
                 tituloAccent: 'Ingeniería o Licenciatura.',
-                lead: 'Dos estadías profesionales y la posibilidad de obtener 2 títulos y 2 cédulas profesionales.'
+                lead: 'Dos estadías profesionales y una ruta hacia tu título de Ingeniería o Licenciatura.'
             }
         ]
     },

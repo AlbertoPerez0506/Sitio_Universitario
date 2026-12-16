@@ -66,36 +66,33 @@ function renderHero() {
     const track = document.querySelector('[data-carousel-track]');
     if (!track) return;
     const slides = sortVisible(SITE_CONTENT.hero?.slides);
-    const total  = slides.length;
+    const total = slides.length;
 
-    track.innerHTML = slides.map((s, i) => {
-        const isFirst = i === 0;
-        const Tag     = isFirst ? 'h1' : 'h2';
-        const titleId = isFirst ? ' id="hero-title"' : '';
-        const loadingAttr = isFirst ? 'eager' : 'lazy';
-        const fetchpriorityAttr = isFirst ? ' fetchpriority="high"' : '';
+    track.innerHTML = slides.map((slide, index) => {
+        const first = index === 0;
+        const Heading = first ? 'h1' : 'h2';
         return `
-            <article class="hero__slide${isFirst ? ' is-active' : ''}"
+            <article class="hero__slide${first ? ' is-active' : ''}"
                      data-carousel-slide role="group"
                      aria-roledescription="diapositiva"
-                     aria-label="${i + 1} de ${total}"
-                     ${isFirst ? '' : 'aria-hidden="true"'}>
+                     aria-label="${index + 1} de ${total}"
+                     ${first ? '' : 'aria-hidden="true" inert'}>
                 <div class="hero__media">
-                    <img src="${escapeHTML(s.image)}" alt="${escapeHTML(s.alt)}"
+                    <img src="${escapeHTML(slide.image)}" alt="${escapeHTML(slide.alt)}"
                          width="1920" height="1080"
-                         loading="${loadingAttr}"
-                         ${fetchpriorityAttr}
-                         decoding="async"
-                         data-img-fallback="${escapeHTML(s.fallback || s.alt)}">
+                         loading="${first ? 'eager' : 'lazy'}"
+                         fetchpriority="${first ? 'high' : 'low'}"
+                         decoding="async" ${first ? 'data-hero-lcp' : ''}
+                         data-img-fallback="${escapeHTML(slide.fallback || slide.alt)}">
                 </div>
                 <div class="hero__overlay">
                     <div class="container hero__content">
-                        <p class="eyebrow eyebrow--on-dark">${escapeHTML(s.eyebrow)}</p>
-                        <${Tag} class="hero__title"${titleId}>
-                            ${escapeHTML(s.titulo)}
-                            <span class="hero__title-accent">${escapeHTML(s.tituloAccent)}</span>
-                        </${Tag}>
-                        <p class="hero__lead">${escapeHTML(s.lead)}</p>
+                        <p class="eyebrow eyebrow--on-dark">${escapeHTML(slide.eyebrow)}</p>
+                        <${Heading} class="hero__title"${first ? ' id="hero-title"' : ''}>
+                            ${escapeHTML(slide.titulo)}
+                            <span class="hero__title-accent">${escapeHTML(slide.tituloAccent)}</span>
+                        </${Heading}>
+                        <p class="hero__lead">${escapeHTML(slide.lead)}</p>
                     </div>
                 </div>
             </article>`;
