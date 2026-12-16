@@ -116,3 +116,13 @@
 .btn--primary:hover, .btn--light:hover, .btn--outline:hover, .btn--ghost-light:hover {
     box-shadow: 0 8px 20px rgba(15,18,38,.12);
 }
+
+/* UTU · Botones geométricos y estados consistentes */
+.btn,.header-cta { border-radius:var(--radius-control); }
+.btn { min-height:48px; transition-duration:.22s; }
+.btn__icon { border-radius:5px; transition-duration:.22s; }
+.btn--sm { min-height:42px; }
+.btn:disabled,.btn[aria-disabled="true"] { opacity:.55; cursor:not-allowed; transform:none; }
+@media(hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-1px);}}
+@media(pointer:coarse){.btn{min-height:50px;}}
+@media(prefers-reduced-motion:reduce){.btn,.btn__icon,.btn::before{transition:none!important;}}
