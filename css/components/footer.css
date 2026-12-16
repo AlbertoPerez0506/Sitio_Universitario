@@ -715,3 +715,9 @@
         transition: none;
     }
 }
+/* UTU · Footer: jerarquía editorial y controles */
+.site-footer__cta,.footer-cta,.site-footer__to-top,.site-footer__social-link { border-radius:7px; }
+.site-footer__cta-title { max-width:18ch; line-height:1.08; text-wrap:balance; }
+.site-footer__about,.site-footer__contact,.site-footer__link { line-height:1.65; }
+.site-footer__title { letter-spacing:-.015em; }
+@media(max-width:639px){.site-footer__body{padding-top:2.5rem;}.site-footer__grid{row-gap:2rem;}}
