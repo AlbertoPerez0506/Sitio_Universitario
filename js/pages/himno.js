@@ -334,19 +334,70 @@ function buildBadgeSVG() {
    ------------------------------------------------------------ */
 function initCassette(root) {
     const cassette = root.querySelector('[data-himno-cassette]');
+    const art = root.querySelector('.himno-player__art');
     const player = root.querySelector('.himno-player');
     const audio = root.querySelector('[data-himno-audio]');
     if (!cassette || !player || !audio) return;
 
     const syncState = () => {
-        cassette.classList.toggle('is-playing', !audio.paused && !audio.ended);
-        cassette.dataset.state = !audio.paused && !audio.ended ? 'playing' : 'paused';
+        const playing = !audio.paused && !audio.ended;
+        cassette.classList.toggle('is-playing', playing);
+        cassette.dataset.state = playing ? 'playing' : 'paused';
     };
 
     audio.addEventListener('play', syncState);
     audio.addEventListener('pause', syncState);
     audio.addEventListener('ended', syncState);
     syncState();
+
+    // Movimiento 3D sutil: el cassette responde al recorrido de la página.
+    if (prefersReducedMotion()) return;
+
+    let frame = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+    let scrollTilt = 0;
+
+    const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+
+    const paintDepth = () => {
+        frame = 0;
+        const rect = player.getBoundingClientRect();
+        const viewport = window.innerHeight || 1;
+        const centerOffset = (rect.top + rect.height / 2 - viewport / 2) / (viewport / 2 + rect.height / 2);
+        scrollTilt = clamp(centerOffset * -5, -5, 5);
+
+        const tiltX = clamp(scrollTilt + pointerY * -2.2, -7, 7);
+        const tiltY = clamp(-8 + pointerX * 4.5, -13, -3);
+        const lift = -Math.max(0, 1 - Math.abs(centerOffset)) * 5;
+
+        cassette.style.setProperty('--cassette-tilt-x', `${tiltX.toFixed(2)}deg`);
+        cassette.style.setProperty('--cassette-tilt-y', `${tiltY.toFixed(2)}deg`);
+        cassette.style.setProperty('--cassette-lift', `${lift.toFixed(2)}px`);
+    };
+
+    const requestPaint = () => {
+        if (!frame) frame = window.requestAnimationFrame(paintDepth);
+    };
+
+    window.addEventListener('scroll', requestPaint, { passive: true });
+    window.addEventListener('resize', requestPaint, { passive: true });
+
+    if (art && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        art.addEventListener('pointermove', event => {
+            const rect = art.getBoundingClientRect();
+            pointerX = clamp((event.clientX - rect.left) / rect.width - .5, -.5, .5);
+            pointerY = clamp((event.clientY - rect.top) / rect.height - .5, -.5, .5);
+            requestPaint();
+        });
+        art.addEventListener('pointerleave', () => {
+            pointerX = 0;
+            pointerY = 0;
+            requestPaint();
+        });
+    }
+
+    requestPaint();
 }
 
 /* ------------------------------------------------------------
@@ -788,6 +839,18 @@ function initTabs(root) {
         panels.forEach(p => {
             p.hidden = p.dataset.himnoPanel !== target;
         });
+
+        // Al abrir Karaoke, centra la línea activa después de mostrar el panel.
+        if (target === 'karaoke') {
+            requestAnimationFrame(() => {
+                const activeLine = root.querySelector('[data-himno-lyrics="karaoke"] .himno-karaoke__line.is-active')
+                    || root.querySelector('[data-himno-lyrics="karaoke"] .himno-karaoke__line');
+                activeLine?.scrollIntoView({
+                    block: 'center',
+                    behavior: prefersReducedMotion() ? 'auto' : 'smooth'
+                });
+            });
+        }
     };
 
     tabs.forEach(tab => {
