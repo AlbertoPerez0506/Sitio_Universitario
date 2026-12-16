@@ -124,3 +124,13 @@
         --t-slow: 0.01ms;
     }
 }
+/* UTU · Sistema espacial y de lectura */
+:root {
+ --color-surface-raised:#FFFFFF; --color-surface-soft:#F6F7FB;
+ --color-focus-ring:#30BF97; --content-measure:68ch;
+ --section-space:clamp(4.25rem,6.2vw,6.5rem);
+ --section-space-compact:clamp(3.25rem,4.5vw,4.75rem);
+ --radius-card:10px; --radius-control:7px;
+ --container-max:1480px; --container-pad:clamp(1.125rem,4vw,4rem);
+ --fs-base:clamp(1rem,.97rem + .18vw,1.0625rem);
+}
