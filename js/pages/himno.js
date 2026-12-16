@@ -101,6 +101,7 @@ export function init() {
     if (!root) return;
 
     initBadge(root);
+    initCassette(root);
     renderStaticLyrics(root);
     renderKaraokeLyrics(root);
     initPlayer(root);
@@ -326,6 +327,26 @@ function buildBadgeSVG() {
     svg.appendChild(shine);
 
     return svg;
+}
+
+/* ------------------------------------------------------------
+   1.1 CASSETTE: estado visual ligado al reproductor
+   ------------------------------------------------------------ */
+function initCassette(root) {
+    const cassette = root.querySelector('[data-himno-cassette]');
+    const player = root.querySelector('.himno-player');
+    const audio = root.querySelector('[data-himno-audio]');
+    if (!cassette || !player || !audio) return;
+
+    const syncState = () => {
+        cassette.classList.toggle('is-playing', !audio.paused && !audio.ended);
+        cassette.dataset.state = !audio.paused && !audio.ended ? 'playing' : 'paused';
+    };
+
+    audio.addEventListener('play', syncState);
+    audio.addEventListener('pause', syncState);
+    audio.addEventListener('ended', syncState);
+    syncState();
 }
 
 /* ------------------------------------------------------------
