@@ -79,9 +79,28 @@
                 <div class="himno-player__card reveal" data-himno-card>
 
                     <!-- Badge circular tipo vinilo -->
-                    <div class="himno-player__art">
+                    <div class="himno-player__art himno-player__art--cassette">
                         <div class="himno-player__art-glow" aria-hidden="true"></div>
-                        <div class="himno-badge" data-himno-badge aria-hidden="true"></div>
+                        <div class="utu-cassette" data-himno-cassette aria-label="Ilustración de un cassette retro con la identidad de la UTU">
+                            <span class="utu-cassette__screw utu-cassette__screw--one"></span>
+                            <span class="utu-cassette__screw utu-cassette__screw--two"></span>
+                            <span class="utu-cassette__screw utu-cassette__screw--three"></span>
+                            <span class="utu-cassette__screw utu-cassette__screw--four"></span>
+                            <div class="utu-cassette__label">
+                                <span class="utu-cassette__brand">UNIVERSIDAD TECNOLÓGICA DEL USUMACINTA</span>
+                                <strong>HIMNO <b>UTU</b></strong>
+                                <div class="utu-cassette__window">
+                                    <span class="utu-cassette__reel utu-cassette__reel--left"><i></i></span>
+                                    <span class="utu-cassette__tape-gap"></span>
+                                    <span class="utu-cassette__reel utu-cassette__reel--right"><i></i></span>
+                                </div>
+                                <span class="utu-cassette__label-foot"><span>ESTÉREO</span><span>EDICIÓN INSTITUCIONAL</span></span>
+                            </div>
+                            <div class="utu-cassette__lower">
+                                <span></span><i></i><span></span>
+                            </div>
+                            <div class="utu-cassette__signature">IDENTIDAD · ORGULLO · COMUNIDAD</div>
+                        </div>
                     </div>
 
                     <!-- Contenido principal -->
@@ -185,7 +204,14 @@
                             </div>
                         </div>
 
-                        <!-- Línea en vivo -->
+<!-- Volumen -->
+                        <div class="himno-player__volume">
+                            <label for="himno-volume">Volumen</label>
+                            <input id="himno-volume" data-himno-volume type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volumen del himno">
+                            <output data-himno-volume-value for="himno-volume">80%</output>
+                        </div>
+
+                                                <!-- Línea en vivo -->
                         <div class="himno-player__now" data-himno-now>
                             <span class="himno-player__now-label" data-himno-now-label>
                                 Escucha y sigue la letra
