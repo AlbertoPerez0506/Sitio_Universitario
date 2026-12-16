@@ -89,3 +89,13 @@
     max-width: 62ch;
     margin-bottom: var(--space-xl);
 }
+/* UTU · Cabeceras interiores: título primero, contexto después */
+.page-hero { padding-top:calc(var(--header-h) + clamp(2.5rem,5vw,4.5rem)); padding-bottom:clamp(3rem,5vw,4.75rem); }
+.page-hero__inner { max-width:820px; }
+.page-hero__title { max-width:16ch; font-size:clamp(2.35rem,1.5rem + 3.5vw,4.25rem); line-height:1.04; letter-spacing:-.045em; text-wrap:balance; }
+.page-hero__lead { max-width:62ch; line-height:1.7; font-size:clamp(1rem,.96rem + .4vw,1.2rem); }
+@media(max-width:767px){
+ .page-hero{padding-top:calc(var(--header-h) + 2rem);padding-bottom:3rem;}
+ .page-hero__title{font-size:clamp(2.15rem,8.5vw,3rem);}
+ .page-hero__lead{margin-bottom:0;}
+}
