@@ -2456,3 +2456,18 @@ ul.life__stats {
     .hero__track, .hero__media img { transition: none !important; }
     .hero__progress { display: none; }
 }
+
+/* UTU · Portada: cadencia entre bloques y lectura de programas */
+.section--intro,.section--route,.section--programs,.section--life,.section--news,.section--events,.section--gallery,.section--cta { scroll-margin-top:calc(var(--header-h) + 1.25rem); }
+.section--intro,.section--route,.section--programs,.section--news,.section--events,.section--gallery { padding-block:var(--section-space); }
+.section__head--row .section__lead { max-width:52ch; }
+.program-card { border-radius:9px; }
+.program-card__body { padding:clamp(1rem,2vw,1.4rem); }
+.program-card__title { line-height:1.2; text-wrap:balance; }
+.program-card__entry { border-radius:4px; }
+.life__stats { border-radius:8px!important; }
+.life__cat { border-radius:5px; }
+@media(max-width:767px){
+ .section--intro,.section--route,.section--programs,.section--news,.section--events,.section--gallery{padding-block:3.75rem;}
+ .program-card__body{padding:1rem;}
+}
