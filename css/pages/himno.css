@@ -887,3 +887,15 @@
     line-height: 1.06;
     letter-spacing: -0.035em;
 }
+
+/* UTU · Himno: lectura, controles y separación por contenido */
+.himno-player { margin-block:clamp(2.5rem,5vw,4.5rem); }
+.himno-player__card { border-radius:10px; }
+.himno-lyrics { padding-block:var(--section-space); }
+.himno-lyrics__title { max-width:18ch; line-height:1.08; text-wrap:balance; }
+.himno-tabs [role="tab"] { border-radius:6px; min-height:44px; }
+.himno-facts { margin-block:clamp(2rem,4vw,3.5rem); }
+@media(max-width:767px){
+ .himno-player { margin-block:2rem; }
+ .himno-lyrics { padding-block:3.75rem; }
+}
