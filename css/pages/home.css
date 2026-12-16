@@ -2300,3 +2300,119 @@ ul.life__stats {
 @media (prefers-reduced-motion:reduce) {
  .program-card.reveal,.js .program-card.reveal.is-visible,.js .program-card.reveal.is-visible:hover { opacity:1; transform:none!important; transition:none!important; }
 }
+
+
+/* ============================================================
+   UTU · Jerarquía editorial y ritmo de lectura
+   ============================================================ */
+.section__head { max-width: 900px; margin-inline: auto; }
+.section__head--center { text-align: center; }
+.section__head .eyebrow,
+.life__content > .eyebrow {
+    display:flex; align-items:center; gap:.8rem;
+    margin:0 0 1.05rem;
+    color:var(--color-accent-text);
+    font-size:.78rem; font-weight:750; letter-spacing:.12em;
+    line-height:1.3; text-transform:uppercase;
+}
+.section__head .eyebrow::before,
+.life__content > .eyebrow::before {
+    content:""; display:block; width:30px; height:2px;
+    flex:0 0 30px; background:var(--color-secondary);
+}
+.section__head--center .eyebrow { justify-content:center; }
+.section__title {
+    max-width: 19ch;
+    margin-inline:auto;
+    font-size:clamp(2.15rem, 1.45rem + 3.1vw, 3.65rem);
+    line-height:1.06; letter-spacing:-.055em;
+    text-wrap:balance;
+}
+.section__lead {
+    max-width: 62ch;
+    margin:1.25rem auto 0;
+    color:var(--color-muted);
+    font-size:clamp(1.05rem, .98rem + .55vw, 1.3rem);
+    line-height:1.65;
+    text-wrap:pretty;
+}
+.section__head--center .section__lead { margin-inline:auto; }
+.section__head > .eyebrow + .section__title { margin-top:0; }
+.section__head > .section__title + .section__lead { margin-top:1.15rem; }
+.section--life { padding-block:clamp(4.5rem, 7vw, 7rem); }
+.life__content { align-items:flex-start; }
+.life__content > .eyebrow { margin-bottom:1.2rem; }
+.life__content .section__title {
+    max-width: 16ch; margin:0;
+    font-size:clamp(2.25rem, 1.65rem + 3vw, 3.6rem);
+    line-height:1.05; letter-spacing:-.055em;
+}
+.life__content .section__lead {
+    max-width: 35ch; margin:1.45rem 0 0;
+    font-size:clamp(1.1rem, 1rem + .65vw, 1.35rem);
+}
+.life__content .text-muted {
+    max-width: 44ch; margin:1.15rem 0 0;
+    font-size:clamp(.98rem, .93rem + .3vw, 1.08rem);
+    line-height:1.7;
+}
+.life__stats { width:100%; margin-top:1.8rem!important; border-radius:7px!important; }
+.life__stat { min-height:112px; }
+.life__cats { gap:0; width:100%; margin-top:1.25rem; border-top:1px solid var(--color-border); border-bottom:1px solid var(--color-border); }
+.life__cat {
+    display:flex; align-items:center; gap:.65rem;
+    padding:.85rem 1rem .85rem 0;
+    border:0; border-radius:0; background:transparent;
+    font-size:.78rem; letter-spacing:.08em;
+}
+.life__cat + .life__cat { margin-left:1rem; padding-left:1rem; border-left:1px solid var(--color-border); }
+.life__cat-index { color:var(--color-secondary-dark); font-size:.68rem; font-weight:800; }
+.life__content > .link-arrow { margin-top:1.5rem; font-weight:700; }
+
+/* Oferta: la titulación profesional se lee primero; TSU queda como etapa inicial. */
+.program-card__level-badge,
+.program-card__level-label,
+.program-card__area-badge { border-radius:5px!important; }
+.program-card__level-label {
+    position:absolute; z-index:2; top:1rem; left:1rem;
+    display:inline-flex; align-items:center;
+    padding:.45rem .6rem; border:1px solid rgba(255,255,255,.7);
+    color:#20233B; background:rgba(255,255,255,.92);
+    font-size:.67rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+}
+.program-card__level-badge { border-radius:5px!important; }
+.program-card__area-badge { padding:.42rem .58rem; }
+.program-card__title {
+    font-family:var(--font-display);
+    font-size:clamp(1.12rem, 1rem + .65vw, 1.48rem);
+    line-height:1.22; letter-spacing:-.035em;
+    text-wrap:balance;
+}
+.program-card__entry {
+    display:flex; flex-direction:column; gap:.2rem;
+    padding:.65rem .75rem;
+    border-left:2px solid var(--program-accent);
+    background:var(--color-surface-alt);
+    color:var(--color-muted);
+    font-size:.8rem; line-height:1.4;
+}
+.program-card__entry span {
+    color:var(--color-accent-text); font-size:.65rem;
+    font-weight:800; letter-spacing:.09em; text-transform:uppercase;
+}
+.program-card__body { border-radius:0 0 7px 7px; }
+.program-card { border-radius:8px; }
+.program-card__media { border-radius:7px 7px 0 0; }
+.program-card__num { border-radius:5px; }
+@media (max-width:767px) {
+    .section__title { font-size:clamp(2rem, 8vw, 2.8rem); }
+    .section__lead { margin-top:1rem; font-size:1.05rem; line-height:1.6; }
+    .section--life { padding-block:4rem; }
+    .life__content .section__title { font-size:clamp(2.15rem, 8.5vw, 2.85rem); }
+    .life__content .section__lead { margin-top:1.2rem; }
+    .life__stat { min-height:100px; padding:.85rem .4rem; }
+    .life__cat { padding-block:.75rem; font-size:.7rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+    .section__head .eyebrow, .life__content > .eyebrow { transition:none; }
+}

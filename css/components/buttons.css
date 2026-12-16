@@ -96,3 +96,23 @@
 @media (prefers-reduced-motion: reduce) {
     .btn, .btn__icon { transition: none; }
 }
+
+/* UTU · Sistema de acciones geométrico (sin cápsulas) */
+.btn,
+.header-cta,
+.site-header__toggle,
+.mobile-menu__close {
+    border-radius: 7px;
+}
+.btn { min-height: 50px; padding: .45rem .55rem .45rem 1.1rem; gap: .9rem; }
+.btn__icon {
+    width: 2.15rem; height: 2.15rem; padding: .55rem;
+    border-radius: 6px;
+}
+.btn--sm { min-height: 40px; padding: .4rem .7rem; }
+.btn--sm .btn__icon { width: 1.7rem; height: 1.7rem; border-radius: 5px; }
+.btn::before { opacity: .55; }
+.btn--primary, .btn--light, .btn--outline, .btn--ghost-light { box-shadow: none; }
+.btn--primary:hover, .btn--light:hover, .btn--outline:hover, .btn--ghost-light:hover {
+    box-shadow: 0 8px 20px rgba(15,18,38,.12);
+}

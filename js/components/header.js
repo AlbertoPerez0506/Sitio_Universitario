@@ -17,66 +17,60 @@ import { CONFIG } from '../core/config.js';
 
 const NAV = [
     {
-        label: 'Universidad',
-        href: '/pages/universidad/bienvenida.html',
+        label: 'Universidad', href: '/pages/universidad/bienvenida.html',
         children: [
-            { label: 'Bienvenida',      href: '/pages/universidad/bienvenida.html' },
-            { label: 'Historia',        href: '/pages/universidad/historia.html' },
+            { label: 'Bienvenida', href: '/pages/universidad/bienvenida.html' },
+            { label: 'Historia', href: '/pages/universidad/historia.html' },
             { label: 'Misión y visión', href: '/pages/universidad/mision-vision.html' },
-            { label: 'Autoridades',     href: '/pages/universidad/autoridades.html' },
-            { label: 'Instalaciones',   href: '/pages/universidad/instalaciones.html' }
+            { label: 'Autoridades', href: '/pages/universidad/autoridades.html' },
+            { label: 'Instalaciones', href: '/pages/universidad/instalaciones.html' }
         ]
     },
     {
-        label: 'Identidad',
-        href: '/pages/identidad/himno.html',
+        label: 'Identidad', href: '/pages/identidad/himno.html',
         children: [
-            { label: 'Himno',    href: '/pages/identidad/himno.html' },
-            { label: 'Escudo',   href: '/pages/identidad/escudo.html' },
-            { label: 'Lema',     href: '/pages/identidad/lema.html' },
-            { label: 'Valores',  href: '/pages/identidad/valores.html' }
+            { label: 'Himno', href: '/pages/identidad/himno.html' },
+            { label: 'Escudo', href: '/pages/identidad/escudo.html' },
+            { label: 'Lema', href: '/pages/identidad/lema.html' },
+            { label: 'Valores', href: '/pages/identidad/valores.html' }
         ]
     },
     {
-        label: 'Oferta educativa',
-        href: '/pages/oferta-educativa/index.html',
-        mega: true,
+        label: 'Oferta educativa', href: '/pages/oferta-educativa/index.html', mega: true,
         groups: [
             {
-                title: 'Continuidad a Ingeniería', badge: 'Ing', variant: 'ing',
+                title: 'Ingenierías', badge: 'ING', variant: 'ing',
                 items: [
-                    { title: 'TSU en Entornos Virtuales y Negocios Digitales', sub: 'Continuidad: Ing. en Tecnologías de la Información e Innovación Digital', href: '/pages/oferta-educativa/carrera-01.html' },
-                    { title: 'TSU en Biotecnología', sub: 'Continuidad: Ing. en Biotecnología', href: '/pages/oferta-educativa/carrera-02.html' }
+                    { title: 'Ingeniería en Tecnologías de la Información e Innovación Digital', sub: 'Etapa inicial · TSU en Entornos Virtuales y Negocios Digitales', href: '/pages/oferta-educativa/carrera-01.html' },
+                    { title: 'Ingeniería en Biotecnología', sub: 'Etapa inicial · TSU en Biotecnología', href: '/pages/oferta-educativa/carrera-02.html' }
                 ]
             },
             {
-                title: 'Continuidad a Licenciatura', badge: 'Lic', variant: 'lic',
+                title: 'Licenciaturas', badge: 'LIC', variant: 'lic',
                 items: [
-                    { title: 'TSU en Mercadotecnia', sub: 'Continuidad: Lic. en Negocios y Mercadotecnia', href: '/pages/oferta-educativa/carrera-03.html' },
-                    { title: 'TSU en Gastronomía',    sub: 'Continuidad: Lic. en Gastronomía',              href: '/pages/oferta-educativa/carrera-04.html' },
-                    { title: 'TSU en Turismo',        sub: 'Continuidad: Lic. en Gestión y Desarrollo Turístico', href: '/pages/oferta-educativa/carrera-05.html' },
-                    { title: 'TSU en Paramédico',     sub: 'Continuidad: Lic. en Protección Civil',         href: '/pages/oferta-educativa/carrera-06.html' },
-                    { title: 'TSU en Contaduría',     sub: 'Continuidad: Lic. en Contaduría',               href: '/pages/oferta-educativa/carrera-07.html' }
+                    { title: 'Licenciatura en Negocios y Mercadotecnia', sub: 'Etapa inicial · TSU en Mercadotecnia', href: '/pages/oferta-educativa/carrera-03.html' },
+                    { title: 'Licenciatura en Gastronomía', sub: 'Etapa inicial · TSU en Gastronomía', href: '/pages/oferta-educativa/carrera-04.html' },
+                    { title: 'Licenciatura en Gestión y Desarrollo Turístico', sub: 'Etapa inicial · TSU en Turismo', href: '/pages/oferta-educativa/carrera-05.html' },
+                    { title: 'Licenciatura en Protección Civil', sub: 'Etapa inicial · TSU en Paramédico', href: '/pages/oferta-educativa/carrera-06.html' },
+                    { title: 'Licenciatura en Contaduría', sub: 'Etapa inicial · TSU en Contaduría', href: '/pages/oferta-educativa/carrera-07.html' }
                 ]
             }
         ]
     },
     {
-        label: 'Comunidad',
-        href: '/pages/comunidad/directorio.html',
+        label: 'Comunidad', href: '/pages/comunidad/directorio.html',
         children: [
-            { label: 'Directorio',    href: '/pages/comunidad/directorio.html' },
+            { label: 'Directorio', href: '/pages/comunidad/directorio.html' },
             { label: 'Paraescolares', href: '/pages/comunidad/paraescolares.html' },
-            { label: 'Proyectos',     href: '/pages/comunidad/proyectos.html' },
-            { label: 'Ubicación',     href: '/pages/comunidad/ubicacion.html' }
+            { label: 'Proyectos', href: '/pages/comunidad/proyectos.html' },
+            { label: 'Ubicación y contacto', href: '/pages/comunidad/ubicacion.html' }
         ]
     },
     {
-        label: 'Participación',
-        href: '/pages/participacion/quejas-sugerencias.html',
+        label: 'Participación', href: '/pages/participacion/quejas-sugerencias.html',
         children: [
             { label: 'Quejas y sugerencias', href: '/pages/participacion/quejas-sugerencias.html' },
-            { label: 'Encuestas',            href: '/pages/participacion/encuestas.html' }
+            { label: 'Encuestas', href: '/pages/participacion/encuestas.html' }
         ]
     }
 ];
@@ -140,43 +134,39 @@ function renderNavItem(item) {
         </li>`;
 }
 
-function flattenChildren(item) {
-    if (item.children) {
-        return item.children.map(c => ({ label: c.label, sub: null, href: c.href }));
+function renderMobileNavItem(item, index) {
+    const hasChildren = !!(item.children?.length || item.groups?.length);
+    if (!hasChildren) {
+        return `<li><a class="mobile-menu__link mobile-menu__link--direct" href="${item.href}"><span class="mobile-menu__index">${String(index + 1).padStart(2,'0')}</span><span>${item.label}</span></a></li>`;
     }
-    if (item.groups) {
-        return item.groups.flatMap(g =>
-            g.items.map(it => ({
-                label: it.title,
-                sub: it.sub,
-                href: it.href
-            }))
-        );
-    }
-    return [];
-}
 
-function renderMobileNavItem(item) {
-    const children = flattenChildren(item);
-    if (!children.length) {
-        return `<li><a class="mobile-menu__link" href="${item.href}">${item.label}</a></li>`;
-    }
+    const children = item.children?.length
+        ? `<ul class="mobile-menu__sub" data-mobile-dropdown-panel hidden>
+            ${item.children.map((c, i) => `<li><a class="mobile-menu__sub-link" href="${c.href}"><span class="mobile-menu__sub-index">${String(i + 1).padStart(2,'0')}</span><span class="mobile-menu__sub-title">${c.label}</span></a></li>`).join('')}
+           </ul>`
+        : `<div class="mobile-menu__sub mobile-menu__sub--programs" data-mobile-dropdown-panel hidden>
+            ${item.groups.map((group, gi) => `
+                <section class="mobile-menu__program-group">
+                    <h3 class="mobile-menu__program-heading"><span class="mobile-menu__program-code">${group.badge}</span>${group.title}</h3>
+                    <ul>
+                        ${group.items.map((it, i) => `
+                            <li><a class="mobile-menu__sub-link mobile-menu__sub-link--program" href="${it.href}">
+                                <span class="mobile-menu__sub-index">${String(i + 1).padStart(2,'0')}</span>
+                                <span class="mobile-menu__sub-copy"><strong class="mobile-menu__sub-title">${it.title}</strong><span class="mobile-menu__sub-desc">${it.sub}</span></span>
+                            </a></li>
+                        `).join('')}
+                    </ul>
+                </section>
+            `).join('')}
+           </div>`;
+
     return `
         <li class="mobile-menu__group" data-mobile-dropdown-item>
             <button type="button" class="mobile-menu__link mobile-menu__trigger" data-mobile-dropdown-trigger aria-expanded="false">
-                <span>${item.label}</span>
+                <span class="mobile-menu__group-label"><span class="mobile-menu__index">${String(index + 1).padStart(2,'0')}</span>${item.label}</span>
                 ${CHEVRON.replace('nav__chevron', 'mobile-menu__chevron')}
             </button>
-            <ul class="mobile-menu__sub" data-mobile-dropdown-panel hidden>
-                ${children.map(c => `
-                    <li>
-                        <a class="mobile-menu__sub-link" href="${c.href}">
-                            <span class="mobile-menu__sub-title">${c.label}</span>
-                            ${c.sub ? `<span class="mobile-menu__sub-desc">${c.sub}</span>` : ''}
-                        </a>
-                    </li>
-                `).join('')}
-            </ul>
+            ${children}
         </li>`;
 }
 

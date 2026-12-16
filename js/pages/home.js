@@ -204,7 +204,9 @@ function buildProgramCard(c, index) {
     const isFeatured = !!c.featured;
     const levelBadge = isFeatured && c.badgeNuevo
         ? `<span class="program-card__level-badge program-card__level-badge--new">${escapeHTML(c.badgeNuevo)}</span>`
-        : `<span class="program-card__level-badge">${escapeHTML(c.nivel)}</span>`;
+        : `<span class="program-card__level-label">${escapeHTML(c.nivel)}</span>`;
+    const programTitle = c.tituloProfesional || c.nombre;
+    const entryStage = c.etapaTSU || '';
 
     const factsHTML = (c.facts || []).map(f => {
         const icon = FACT_ICONS[f.icon] || '';
@@ -238,7 +240,8 @@ function buildProgramCard(c, index) {
                     <span class="program-card__eyebrow-dot" aria-hidden="true"></span>
                     ${escapeHTML(c.eyebrow || c.area)}
                 </p>
-                <h3 class="program-card__title">${escapeHTML(c.nombre)}</h3>
+                <h3 class="program-card__title">${escapeHTML(programTitle)}</h3>
+                ${entryStage ? `<p class="program-card__entry"><span>Etapa inicial</span>${escapeHTML(entryStage)}</p>` : ''}
                 <p class="program-card__tagline">${escapeHTML(c.tagline)}</p>
                 <ul class="program-card__facts" aria-label="Datos del programa">${factsHTML}</ul>
                 <span class="program-card__cta">
@@ -316,8 +319,8 @@ function renderLifeStats() {
 function renderLifeCats() {
     const wrap = document.querySelector('[data-life-cats]');
     if (!wrap) return;
-    wrap.innerHTML = (SITE_CONTENT.vidaUniversitaria?.categorias || []).map(c =>
-        `<span class="life__cat ${escapeHTML(c.class)}">${escapeHTML(c.label)}</span>`
+    wrap.innerHTML = (SITE_CONTENT.vidaUniversitaria?.categorias || []).map((c, i) =>
+        `<span class="life__cat ${escapeHTML(c.class)}"><span class="life__cat-index">0${i + 1}</span><span>${escapeHTML(c.label)}</span></span>`
     ).join('');
 }
 
