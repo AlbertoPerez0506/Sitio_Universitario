@@ -121,11 +121,11 @@ export const SITE_CONTENT = {
     oferta: {
         head: {
             eyebrow: 'Oferta educativa',
-            title: 'Programas con',
-            titleAccent: 'continuidad',
-            lead: 'Elige un programa TSU y conoce la Ingeniería o Licenciatura a la que puedes dar continuidad.'
+            title: 'Carreras para construir tu',
+            titleAccent: 'futuro profesional',
+            lead: 'Conoce las opciones de formación de la UTU y descubre la Ingeniería o Licenciatura que puedes alcanzar en tu trayectoria académica.'
         },
-        nota: 'La apertura de grupos depende del cupo mínimo y de la disponibilidad docente. Confirma con Control Escolar antes de inscribirte.',
+        nota: '',
 
         carreras: [
             {
