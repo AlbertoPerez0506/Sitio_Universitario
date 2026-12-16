@@ -1453,3 +1453,12 @@
 @media(prefers-reduced-motion:reduce){
     .utu-cassette,.utu-cassette__reel,.himno-player__art-glow {animation:none!important;transition:none!important}
 }
+
+
+/* Volumen con icono, etiqueta, rango y lectura porcentual. */
+.himno-player__volume {
+    grid-template-columns:auto auto minmax(60px,1fr) auto;
+}
+@media(max-width:390px){
+    .himno-player__volume {grid-template-columns:auto minmax(0,1fr) auto}
+}
