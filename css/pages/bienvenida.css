@@ -845,3 +845,16 @@
     line-height: 1.08;
     letter-spacing: -0.035em;
 }
+
+/* UTU · Bienvenida: continuidad visual con la portada */
+.welcome-identity__route-step { border-radius:6px; min-height:42px; padding:.55rem .8rem; line-height:1.35; }
+.welcome-identity__route-step--final { border-radius:6px; }
+.welcome-stats__grid { border-radius:10px; box-shadow:0 8px 24px rgba(15,18,38,.055); }
+.welcome-stat { min-height:148px; }
+.welcome-identity__title,.welcome-stats__title,.welcome-rector__title { text-wrap:balance; }
+.welcome-identity__text { max-width:66ch; line-height:1.75; }
+@media(max-width:767px){
+ .welcome-stat{min-height:116px;}
+ .welcome-identity__route-steps{gap:.5rem;}
+ .welcome-identity__route-step{font-size:.84rem;}
+}
