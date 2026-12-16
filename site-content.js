@@ -125,7 +125,7 @@ export const SITE_CONTENT = {
             titleAccent: 'continuidad',
             lead: 'Elige un programa TSU y conoce la Ingeniería o Licenciatura a la que puedes dar continuidad.'
         },
-        nota: 'La apertura de grupos está sujeta al cupo mínimo por cuatrimestre y a la disponibilidad docente. Consulta con Control Escolar antes de inscribirte.',
+        nota: 'La apertura de grupos depende del cupo mínimo y de la disponibilidad docente. Confirma con Control Escolar antes de inscribirte.',
 
         carreras: [
             {
@@ -408,9 +408,9 @@ export const SITE_CONTENT = {
        9. CTA FINAL
        ============================================================ */
     cta: {
-        eyebrow: '#OrgullosamenteUTU · #ÚneteYa',
-        title: 'Aquí, aprender no significa únicamente conocer.',
-        texto: 'Significa practicar, desarrollar, participar y transformar. Conoce la oferta académica de la UTU y forma parte de una ruta de formación con experiencia profesional.',
+        eyebrow: '',
+        title: 'Formación que se vive. Conocimiento que se aplica.',
+        texto: 'Conoce los programas de la UTU y elige una ruta que conecta aprendizaje, práctica y experiencia profesional.',
         botones: [
             { label: 'Explora la oferta educativa', href: '/pages/oferta-educativa/index.html', style: 'btn--light',       icon: true },
             { label: 'Ubicación y contacto',        href: '/pages/comunidad/ubicacion.html',  style: 'btn--ghost-light', icon: true }
