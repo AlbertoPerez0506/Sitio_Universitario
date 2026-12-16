@@ -399,7 +399,7 @@ export const SITE_CONTENT = {
         texto: 'Significa practicar, desarrollar, participar y transformar. Conoce la oferta académica de la UTU y forma parte de una ruta de formación con experiencia profesional.',
         botones: [
             { label: 'Explora la oferta educativa', href: '/pages/oferta-educativa/index.html', style: 'btn--light',       icon: true },
-            { label: 'Ubicación y contacto',        href: '/pages/comunidad/ubicacion.html',  style: 'btn--ghost-light', icon: false }
+            { label: 'Ubicación y contacto',        href: '/pages/comunidad/ubicacion.html',  style: 'btn--ghost-light', icon: true }
         ]
     }
 };

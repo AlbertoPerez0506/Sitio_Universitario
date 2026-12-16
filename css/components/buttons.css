@@ -11,8 +11,9 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: .5rem;
-    padding: .75rem 1.35rem;
+    gap: .75rem;
+    min-height: 48px;
+    padding: .5rem .65rem .5rem 1.15rem;
     border-radius: var(--radius-btn);
     font-family: inherit;
     font-size: var(--fs-sm);
@@ -22,6 +23,7 @@
     cursor: pointer;
     border: 1px solid transparent;
     isolation: isolate;
+    overflow: hidden;
     -webkit-tap-highlight-color: transparent;
     transition:
         transform .3s var(--ease-out),
@@ -30,16 +32,14 @@
         color var(--t-fast),
         border-color var(--t-fast);
 }
-.btn:focus-visible { outline: 2px solid var(--color-secondary); outline-offset: 3px; }
-
-.btn__icon {
-    width: 18px; height: 18px;
-    flex-shrink: 0;
-    transition: transform .3s var(--ease-out);
-}
-.btn:hover .btn__icon { transform: translateX(3px); }
-
-.btn--sm { padding: .55rem 1rem; font-size: var(--fs-xs); }
+.btn::before { content:""; position:absolute; inset:0; z-index:0; background:linear-gradient(105deg,transparent 25%,rgba(255,255,255,.28) 50%,transparent 75%); transform:translateX(-125%); transition:transform .7s var(--ease-out); pointer-events:none; }
+.btn:hover::before, .btn:focus-visible::before { transform:translateX(125%); }
+.btn:focus-visible { outline:2px solid var(--color-secondary); outline-offset:3px; }
+.btn__label { position:relative; z-index:1; }
+.btn__icon { position:relative; z-index:1; display:grid; place-items:center; width:2rem; height:2rem; padding:.48rem; flex-shrink:0; border:1px solid color-mix(in srgb,currentColor 18%,transparent); border-radius:50%; background:color-mix(in srgb,currentColor 8%,transparent); transition:transform .3s var(--ease-out),background-color .3s ease; }
+.btn:hover .btn__icon, .btn:focus-visible .btn__icon { transform:translateX(3px); }
+.btn--sm { min-height:36px; padding:.4rem .85rem; font-size:var(--fs-xs); }
+.btn--sm .btn__icon { width:1.6rem; height:1.6rem; padding:.35rem; }
 
 .btn--primary {
     background: var(--gradient-primary);
@@ -76,6 +76,7 @@
     box-shadow: 0 12px 28px rgba(15,18,38,.24);
     outline: none;
 }
+.btn--light .btn__icon { border-color:rgba(48,52,140,.12); background:rgba(48,52,140,.07); }
 
 .btn--ghost-light {
     background: rgba(255,255,255,.10);
@@ -90,6 +91,7 @@
     transform: translateY(-2px);
     outline: none;
 }
+.btn--ghost-light .btn__icon { border-color:rgba(255,255,255,.24); background:rgba(255,255,255,.12); }
 
 @media (prefers-reduced-motion: reduce) {
     .btn, .btn__icon { transition: none; }

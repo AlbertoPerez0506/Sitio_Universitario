@@ -211,7 +211,7 @@ function buildProgramCard(c, index) {
         return `<li>${icon}<span>${escapeHTML(f.text)}</span></li>`;
     }).join('');
 
-    const delay = index * 80;
+    const delay = Math.min(index * 65, 455);
     const areaClass = escapeHTML(c.areaClass || 'general');
     const ariaLabel = `Conoce ${c.nombre}, programa de ${c.nivel} en la UTU`;
 
@@ -220,6 +220,8 @@ function buildProgramCard(c, index) {
            href="${escapeHTML(c.enlace)}"
            aria-label="${escapeHTML(ariaLabel)}"
            data-tilt-card
+           data-program-index="${index}"
+           data-program-area="${areaClass}"
            ${delay ? `data-reveal-delay="${delay}"` : ''}>
             <figure class="program-card__media">
                 <img src="${escapeHTML(c.imagen)}" alt="${escapeHTML(c.alt)}"
@@ -380,7 +382,7 @@ function renderCta() {
     if (!wrap) return;
     wrap.innerHTML = (SITE_CONTENT.cta?.botones || []).map(b => `
         <a class="btn ${escapeHTML(b.style)}" href="${escapeHTML(b.href)}">
-            ${escapeHTML(b.label)}
+            <span class="btn__label">${escapeHTML(b.label)}</span>
             ${b.icon ? '<svg class="icon btn__icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>' : ''}
         </a>`).join('');
 }
